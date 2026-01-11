@@ -1,0 +1,79 @@
+:where(dialog:modal) {
+    all: revert
+}
+
+.overlay {
+    align-items: center;
+    background-color: rgba(0, 0, 0, .4);
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 11
+}
+
+.modal {
+    align-self: flex-end;
+    background-color: var(--modal-background-color);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 48px 24px 32px;
+    width: 100%
+}
+
+@media (min-width:768px) {
+    .modal {
+        align-self: center;
+        border-radius: 16px;
+        gap: 24px;
+        max-width: 650px;
+        padding: 56px
+    }
+}
+
+.modal--header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px
+}
+
+.modal--header--title {
+    color: var(--text-color);
+    font-size: var(--text-size-title);
+    font-weight: var(--font-weight-semi-bold);
+    padding-bottom: .3125rem;
+    padding-top: 2.5rem;
+    text-align: center
+}
+
+@media (min-width:768px) {
+    .modal--header--title {
+        color: var(--text-color);
+        font-size: var(--text-size-title);
+        font-weight: var(--font-weight-semi-bold);
+        padding-bottom: .3125rem;
+        padding-top: 2.5rem;
+        text-align: center
+    }
+}
+
+.modal--header--subtitle {
+    color: var(--subtitle-color);
+    font-size: var(--text-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5rem;
+    margin-top: .625rem
+}
+
+.modal--content,
+.toaster-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px
+}

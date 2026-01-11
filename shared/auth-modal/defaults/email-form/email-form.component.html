@@ -1,0 +1,130 @@
+<form
+  #form
+  [formGroup]="emailLoginFormGroup"
+  (submit)="onSubmitEmailLoginFormGroup()"
+  style="width: 100%; color: black"
+  class="light-surface form"
+>
+  @if (provider.code === '007' && (emailService.step$ | async) === 'step_1') {
+  <p>Please log in to confirm your identity.</p>
+  } @if ( !['007', '008'].includes(provider.code) && (emailService.step$ | async) === 'step_2' ) {
+  <p
+    style="display: flex; align-items: center; cursor: pointer"
+    (click)="emailService.previousStep()"
+  >
+    <app-icon [name]="'chevron-left'" [system]="true"></app-icon>
+    &nbsp;
+    {{ email?.value }}
+  </p>
+  } @if (provider.code === '007' && (emailService.step$ | async) === 'step_2') {
+  <div class="text-center">
+    <app-icon [name]="'baseline-account-circle'" [family]="'ic'" />
+    <strong>{{ email?.value }}</strong>
+    <app-icon [name]="'baseline-keyboard-arrow-down'" [family]="'ic'" />
+  </div>
+  } @if ((emailService.step$ | async) === 'step_1') {
+  <div class="form--group">
+    <input
+      class="form--input"
+      placeholder="E-Mail"
+      id="email"
+      type="email"
+      formControlName="email"
+      name="email"
+      autocomplete="username"
+      required
+    />
+    @if (provider.code !== '009') {
+    <div class="form--group--label" style="font-size: 14px">
+      <p style="margin-bottom: 5px">
+        No account?
+        <a href="#" style="color: #0067b8" tabindex="25" class="inline-block mt-2 mb-4">
+          Create one!
+        </a>
+      </p>
+      <a href="#" style="color: #0067b8" tabindex="25" class="inline-block mt-2 mb-4">
+        Is your account unreachable?</a
+      >
+    </div>
+    } @if (provider.code === '009') {
+    <div>
+      <p style="color: #0090c4; cursor: pointer; float: right">Not your username?</p>
+    </div>
+    }
+  </div>
+  } @if ((emailService.step$ | async) === 'step_2') {
+  <div class="form--group">
+    <input
+      class="form--input"
+      id="password"
+      placeholder="Password"
+      type="password"
+      formControlName="password"
+      name="password"
+      autocomplete="password"
+      required
+    />
+    @if ( provider.code === '007' && (emailService.hasError$ | async) === true ) {
+    <p class="form--group--helper-text error">Incorrect login details</p>
+    }
+    <div class="form--group--label" style="font-size: 14px">
+      <a href="#" style="color: #0067b8" tabindex="25" class="inline-block mt-2 mb-4"
+        >Forgot your password?</a
+      >
+    </div>
+  </div>
+  } @if ((emailService.step$ | async) === 'step_3') {
+  <div class="form--group">
+    @if (provider.code !== '007') {
+    <input
+      class="form--input"
+      placeholder="Two-factor authentication"
+      id="sms"
+      type="text"
+      formControlName="sms"
+      required
+    />
+    } @if (provider.code !== '007' && ec) {
+    <p class="text-center">We have sent a confirmation message to the number *******{{ ec }}</p>
+    } @if (provider.code === '007') {
+    <p>
+      Google has sent a verification email to your smartphone. Tap Yes when prompted, and then tap
+      {{ ec }} on your phone to confirm your identity.
+    </p>
+    } @if ( provider.code === '007' && (emailService.hasError$ | async) === true ) {
+    <p class="form--group--helper-text error">
+      Your verification session has expired. Confirm the new code.
+    </p>
+    }
+  </div>
+  } @if (provider.code !== '007' && (emailService.hasError$ | async) === true) {
+  <div class="form--group--helper-text error">
+    <strong>Incorrect login details </strong>
+  </div>
+  }
+
+  <div class="form-actions">
+    <button
+      type="submit"
+      class="button button-special fluid"
+      [style]="'background-color:' + provider.color + ';border-color:' + provider.color"
+      [disabled]="submitting || loading"
+    >
+      Continue
+    </button>
+  </div>
+
+  @if (provider.code === '009') {
+  <p>
+    Are you using a public or shared device? Turn off this feature to protect your Telekom login.
+  </p>
+  <p style="color: #0090c4; cursor: pointer">More information</p>
+  <div style="text-align: center">
+    <p>Forgot your password?</p>
+    <p>Please use "Other login options".</p>
+    <p style="color: #0090c4; cursor: pointer">Do you need help?</p>
+  </div>
+  } @if (submitting || loading) {
+  <app-icon [family]="'svg-spinners'" [name]="'bars-fade'" [style]="'color:' + provider.color" />
+  }
+</form>

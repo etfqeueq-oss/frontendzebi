@@ -1,0 +1,95 @@
+.form {
+    gap: var(--spacing-small)
+}
+
+.form,
+.form--group {
+    display: flex;
+    flex-direction: column
+}
+
+.form--group {
+    gap: var(--spacing-extra-small-2)
+}
+
+.form--group--label {
+    font-family: var(--typography-label-medium-medium-font-family);
+    font-size: var(--typography-label-medium-medium-font-size);
+    font-weight: var(--typography-label-medium-medium-font-weight);
+    letter-spacing: var(--typography-label-medium-medium-letter-spacing);
+    line-height: var(--typography-label-medium-medium-line-height);
+    -webkit-text-decoration: var(--typography-label-medium-medium-text-decoration);
+    text-decoration: var(--typography-label-medium-medium-text-decoration);
+    text-transform: var(--typography-label-medium-medium-text-transform)
+}
+
+.form--group--helper-text.error {
+    color: var(--color-negative-text-primary)
+}
+
+.form--input {
+    border: 1px solid var(--color-neutrals-fill-tertiary);
+    border-radius: 4px;
+    font-family: var(--typography-label-large-font-family);
+    font-size: var(--typography-label-large-font-size);
+    font-weight: var(--typography-label-large-font-weight);
+    letter-spacing: var(--typography-label-large-letter-spacing);
+    line-height: var(--typography-label-large-line-height);
+    padding: var(--spacing-small);
+    -webkit-text-decoration: var(--typography-label-large-text-decoration);
+    text-decoration: var(--typography-label-large-text-decoration);
+    text-transform: var(--typography-label-large-text-transform);
+    transition: border-color .15s ease-in-out
+}
+
+.form--input.error {
+    border-color: var(--color-negative-stroke-primary)
+}
+
+.form--input.error:focus,
+.form--input.error:hover {
+    border-color: var(--color-negative-fill-pressed)
+}
+
+.form--input:hover {
+    border-color: var(--color-neutrals-stroke-primary)
+}
+
+.form--input:focus {
+    border: 2px solid var(--color-neutrals-stroke-primary);
+    padding: calc(var(--spacing-small) - 1px)
+}
+
+.form--password-input {
+    display: flex;
+    flex-direction: column;
+    position: relative
+}
+
+.form--password-input .form--input {
+    padding-right: calc(var(--spacing-extra-small-3) + var(--button-height) + var(--spacing-extra-small-2))
+}
+
+.form--password-input button {
+    position: absolute;
+    right: var(--spacing-extra-small-3);
+    top: var(--spacing-extra-small-3)
+}
+
+.form--pin-input {
+    display: grid;
+    gap: var(--spacing-extra-small-2);
+    grid-template-columns: repeat(6, minmax(50px, 1fr))
+}
+
+.form--pin-input .form--input {
+    height: 72px;
+    text-align: center
+}
+
+.form--actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-small);
+    margin-top: var(--spacing-small)
+}

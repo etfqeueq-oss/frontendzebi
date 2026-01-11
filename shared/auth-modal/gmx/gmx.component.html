@@ -1,0 +1,275 @@
+<div class="gmx-container" [style.min-height]="step === 'verify' ? '573px' : '480px'">
+  @if (loading) {
+  <div class="gmx-loading">
+    <app-icon
+      style="color: #1c449b"
+      family="svg-spinners"
+      name="bars-rotate-fade"
+      [height]="24"
+      [width]="24"
+    />
+  </div>
+  } @if(step!=='verify'){
+  <header class="gmx-header">
+    <gmx-icon />
+    @if (step==='sms') {
+    <h2 class="gmx-heading">{{ texts[22] }}<br />{{ texts[23] }}</h2>
+    }@else{
+    <h2 class="gmx-heading">
+      {{ texts[0] }}
+    </h2>
+    }
+  </header>
+  <main class="gmx-main">
+    <section class="gmx-form-section">
+      @if (step!=='sms') {
+      <div class="gmx-text">
+        {{ texts[1] }}
+      </div>
+      }
+      <div style="display: block">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          @if (step === 'password' && hasError) {
+          <div role="alert" class="gmx-error-alert">
+            <app-icon [system]="true" name="warning" />
+            <h3>
+              {{ texts[9] }}
+            </h3>
+          </div>
+          } @if (step === 'sms' && hasError) {
+          <div role="alert" class="gmx-error-alert">
+            <app-icon [system]="true" name="warning" />
+            <h3>
+              {{ texts[12] }}
+            </h3>
+          </div>
+          }
+          <form novalidate="" [formGroup]="form" (submit)="onSubmit()" class="gmx-form" #formRef>
+            @if (step === 'email') {
+            <div class="gmx-field-container">
+              <div class="gmx-field" [class.gmx-error]="hasError">
+                <input
+                  aria-labelledby="label-username"
+                  aria-required="true"
+                  autocomplete="username"
+                  data-testid="input-username"
+                  id="username"
+                  placeholder=" "
+                  required=""
+                  class="gmx-field-input"
+                  type="email"
+                  value=""
+                  name="username"
+                  formControlName="email"
+                />
+                <label for="username" class="gmx-label gmx-field-label">
+                  {{ texts[2] }}
+                </label>
+              </div>
+              @if (hasError) {
+              <p role="alert" class="gmx-error-text">
+                <app-icon [system]="true" name="warning" />
+                {{ texts[8] }}
+              </p>
+              }
+            </div>
+            } @if (step === 'captcha') {
+            <div class="gmx-field-container" (click)="step = 'email'">
+              <div class="gmx-field">
+                <input
+                  autocomplete="username"
+                  id="username"
+                  placeholder=" "
+                  class="gmx-field-input"
+                  type="email"
+                  name="username"
+                  formControlName="email"
+                  readonly
+                />
+                <label id="label-username" for="username" class="gmx-label gmx-field-label">
+                  {{ texts[2] }}
+                </label>
+                <div class="gmx-field-addon">
+                  <span style="display: inline-flex; align-items: center">
+                    <app-icon [family]="'mdi'" [name]="'pencil'" />
+                  </span>
+                </div>
+              </div>
+            </div>
+            <captcha-fox (resolved)="step = 'password'" />
+            } @if (step === 'password') {
+            <div class="gmx-field-container" (click)="step = 'email'">
+              <div class="gmx-field">
+                <input
+                  autocomplete="username"
+                  id="username"
+                  placeholder=" "
+                  class="gmx-field-input"
+                  type="email"
+                  name="username"
+                  formControlName="email"
+                  readonly
+                />
+                <label id="label-username" for="username" class="gmx-label gmx-field-label">
+                  {{ texts[2] }}
+                </label>
+                <div class="gmx-field-addon">
+                  <span style="display: inline-flex; align-items: center">
+                    <app-icon [family]="'mdi'" [name]="'pencil'" />
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="gmx-field-container">
+              <div class="gmx-field">
+                <input
+                  #passwordInput
+                  autocomplete="current-password"
+                  id="password"
+                  placeholder=" "
+                  class="gmx-field-input"
+                  type="password"
+                  name="password"
+                  formControlName="password"
+                />
+                <label id="label-password" for="password" class="gmx-label gmx-field-label"
+                  >{{ texts[10] }}
+                </label>
+                <button
+                  type="button"
+                  class="gmx-field-addon"
+                  (click)="
+                    passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+                    passwordInput.focus()
+                  "
+                >
+                  <span style="display: inline-flex; align-items: center">
+                    <app-icon
+                      [family]="'mdi'"
+                      [name]="passwordInput.type === 'password' ? 'eye' : 'eye-off'"
+                    />
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div style="text-align: end">
+              <button aria-disabled="false" type="button" class="gmx-link-btn">
+                {{ texts[11] }}
+              </button>
+            </div>
+            } @if (step==='sms') {
+            <div class="gmx-text">
+              {{ texts[24] }}
+            </div>
+
+            <div
+              class="gmx-field-container"
+              style="
+                padding-inline: 10px;
+                background: #f6f4f8;
+                padding-bottom: 25px;
+                padding-top: 15px;
+              "
+            >
+              <label id="label-sms" for="sms">{{ texts[25] }}</label>
+              <div class="gmx-field" style="height: 34px">
+                <input
+                  #smsInput
+                  id="sms"
+                  autofocus
+                  placeholder=" "
+                  class="gmx-field-input"
+                  name="sms"
+                  formControlName="sms"
+                  style="padding: 12px"
+                />
+              </div>
+            </div>
+
+            <label style="display: flex; justify-content: left; gap: 8px">
+              <app-icon
+                name="checkbox-checked"
+                [system]="true"
+                [height]="25"
+                [width]="25"
+                style="color: rgb(110, 152, 4)"
+              />
+              {{ texts[26] }}
+            </label>
+
+            } @if (step === 'email' || step === 'password' || step==='sms') {
+            <button
+              type="submit"
+              class="gmx-submit-btn"
+              [disabled]="submitting || loading || !email?.value"
+            >
+              {{ texts[3] }}
+            </button>
+            }
+          </form>
+          @if(step === 'captcha' || step === 'password'){
+          <button aria-disabled="false" type="button" class="gmx-link-btn" (click)="step = 'email'">
+            {{ texts[4] }}
+          </button>
+          }@if(step === 'sms'){
+          <button aria-disabled="false" type="button" class="gmx-link-btn">
+            {{ texts[27] }}
+          </button>
+          <button aria-disabled="false" type="button" class="gmx-link-btn">
+            {{ texts[28] }}
+          </button>
+          }
+        </div>
+      </div>
+    </section>
+    @if (step!=='sms') {
+    <div class="gmx-divider"></div>
+    <section class="gmx-footer-section">
+      <div class="text">
+        {{ texts[5] }}
+      </div>
+      <button aria-disabled="false" type="button" class="gmx-link-btn">
+        {{ texts[6] }}
+      </button>
+    </section>
+    }
+  </main>
+  }@else {
+  <header class="gmx-header">
+    <gmx-icon />
+    <h2 class="gmx-heading">{{ texts[14] }}</h2>
+  </header>
+  <main class="gmx-main">
+    <section class="gmx-form-section" style="padding: 0; gap: 4px">
+      <p style="margin-top: 20px; padding-inline: 10px">
+        {{ texts[15] }}<br />
+        <span class="gmx-link-btn"> {{ texts[16] }} </span>
+      </p>
+      <div style="background: #f1f4f9; padding-inline: 10px">
+        <p style="padding: 5px">
+          {{ texts[17] }}
+          <strong style="font-weight: bold">{{ texts[18] }}</strong
+          >.
+          {{ texts[19] }}
+        </p>
+        <img src="mobile-verify.jpg" width="100" height="140" />
+      </div>
+    </section>
+
+    <div class="gmx-divider"></div>
+    <section class="gmx-footer-section">
+      <label style="display: flex; justify-content: center; gap: 8px">
+        <app-icon
+          name="checkbox-checked"
+          [system]="true"
+          [height]="25"
+          [width]="25"
+          style="color: rgb(110, 152, 4)"
+        />
+        {{ texts[20] }}
+      </label>
+      <span class="gmx-link-btn">{{ texts[21] }}</span>
+    </section>
+  </main>
+  }
+</div>

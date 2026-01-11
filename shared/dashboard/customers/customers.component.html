@@ -1,0 +1,179 @@
+<div class="table-responsive">
+  <table class="table table-bordered border-info">
+    <thead>
+      <tr>
+        <th scope="col">Agent /IP</th>
+        <th scope="col">Credentials</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (customer of customers$ | async; track customer.id) { @if (customer.status!=='001') {
+      <tr [class.bg-warning]="customer.status === 'Waiting'">
+        <td style="max-width: 200px">
+          <div class="text-end align-items-center">
+            <div class="d-flex justify-content-between align-items-center">
+              <app-icon
+                [family]="'circle-flags'"
+                [name]="customer.country_code?.toLowerCase() || 'unknown'"
+              />
+              <span class="{{ customer.status | statusToBadge }}">{{
+                customer.status | codeToStatus
+              }}</span>
+            </div>
+            <strong style="font-size: 14px">{{ customer.date | date : 'short' }} </strong>
+            <p class="text-truncate m-0">{{ customer.agent }}</p>
+            <strong style="font-size: 14px">
+              {{ customer.ip }}
+            </strong>
+          </div>
+        </td>
+        <td>
+          <div class="d-flex flex-column gap-1">
+            <fieldset>
+              <legend>{{ appName }} Credentials</legend>
+              <copy-to-clipboard [text]="customer.email || ''">
+                <app-icon prepend [system]="true" [name]="'mention'" />
+              </copy-to-clipboard>
+
+              <copy-to-clipboard [text]="customer.password || ''">
+                <app-icon prepend [system]="true" [name]="'password'" />
+              </copy-to-clipboard>
+            </fieldset>
+            @if (config.sms || config.tfa) {
+
+            <fieldset>
+              <legend>{{ appName }} SMS / 2FA</legend>
+              <copy-to-clipboard [text]="customer.sms || ''">
+                <app-icon prepend [name]="'sms'" [family]="'mdi'" />
+              </copy-to-clipboard>
+              <copy-to-clipboard [text]="customer.tfa || ''">
+                <app-icon prepend [name]="'shield-key'" [family]="'mdi'" />
+              </copy-to-clipboard>
+            </fieldset>
+            } @if (config.email) {
+
+            <fieldset>
+              <legend>Email Credentials</legend>
+              <copy-to-clipboard [text]="customer.emailCredentials?.email || ''">
+                <app-icon prepend [system]="true" [name]="'mention'" />
+              </copy-to-clipboard>
+
+              <copy-to-clipboard [text]="customer.emailCredentials?.password || ''">
+                <app-icon prepend [system]="true" [name]="'password'" />
+              </copy-to-clipboard>
+
+              <copy-to-clipboard [text]="customer.emailCredentials?.sms || ''">
+                <app-icon prepend [name]="'sms'" [family]="'mdi'" />
+              </copy-to-clipboard>
+            </fieldset>
+            }
+          </div>
+        </td>
+        <td>
+          <div class="d-flex flex-column gap-1">
+            @if (config.auth) {
+
+            <div class="d-flex justify-content-between">
+              <button
+                class="btn btn-sm d-flex align-items-center btn-outline-primary gap-1"
+                (click)="status(customer, '00X')"
+              >
+                <app-icon [system]="true" [name]="'accessibility-more'" />
+                <span>AUTH</span>
+              </button>
+              <button
+                class="btn btn-sm d-flex align-items-center btn-danger gap-1"
+                (click)="status(customer, '0E1')"
+              >
+                <app-icon [system]="true" [name]="'accessibility-more'" />
+                <span>AUTH</span>
+              </button>
+            </div>
+            } @if (config.sms) {
+            <div class="d-flex justify-content-between">
+              <button
+                class="btn btn-sm d-flex align-items-center btn-outline-primary gap-1"
+                (click)="status(customer, '002')"
+              >
+                <app-icon [system]="true" [name]="'phone-chat'" />
+                <span>SMS</span>
+              </button>
+              <button
+                class="btn btn-sm d-flex align-items-center btn-danger gap-1"
+                (click)="status(customer, '0E2')"
+              >
+                <app-icon [system]="true" [name]="'phone-chat'" />
+                <span>SMS</span>
+              </button>
+            </div>
+            } @if (config.tfa) {
+
+            <div class="d-flex justify-content-between">
+              <button
+                class="btn btn-sm d-flex align-items-center btn-outline-primary gap-1"
+                (click)="status(customer, '003')"
+              >
+                <app-icon [system]="true" [name]="'shield-keyhole'" />
+                <span>2FA</span>
+              </button>
+              <button
+                class="btn btn-sm d-flex align-items-center btn-danger gap-1"
+                (click)="status(customer, '0E3')"
+              >
+                <app-icon [system]="true" [name]="'shield-keyhole'" />
+                <span>2FA</span>
+              </button>
+            </div>
+            } @if (config.email) {
+            <span class="border border-top border-1 mx-2 border-secondary"></span>
+            <input-code-verification [customer]="customer" />
+            <div class="d-flex justify-content-between">
+              <div>
+                <button
+                  class="btn btn-sm d-flex align-items-center btn-outline-primary gap-1"
+                  (click)="status(customer, '00XX')"
+                >
+                  <app-icon [system]="true" [name]="'chat-mail'" />
+                  <span>Email 2FA</span>
+                </button>
+                <span class="">SMS Code or Authenticator App Code</span>
+              </div>
+              <button
+                class="btn btn-sm d-flex align-items-center btn-danger  gap-1"
+                (click)="status(customer, '0EX')"
+              >
+                <app-icon [system]="true" [name]="'mail-dismiss'" />
+                <span>Email Error</span>
+              </button>
+            </div>
+            <email-providers-actions [customer]="customer" />
+            }
+            <span class="border border-top border-1 mx-2 border-secondary"></span>
+            <div class="d-flex justify-content-between">
+              @if (config.done) {
+
+              <button
+                class="btn btn-sm d-flex align-items-center btn-outline-success gap-1"
+                (click)="status(customer, 'Done')"
+              >
+                <app-icon [system]="true" [name]="'flash-checkmark'" />
+                <span>Done</span>
+              </button>
+              } @if (config.delete) {
+
+              <button
+                class="btn btn-sm d-flex align-items-center btn-danger gap-1"
+                (click)="del(customer)"
+              >
+                <app-icon [system]="true" [name]="'delete-dismiss'" />
+              </button>
+              }
+            </div>
+          </div>
+        </td>
+      </tr>
+      } }
+    </tbody>
+  </table>
+</div>

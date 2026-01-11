@@ -1,0 +1,209 @@
+[data-step=email] {
+
+    .text-input,
+    input[type=color],
+    input[type=date],
+    input[type=datetime-local],
+    input[type=datetime],
+    input[type=email],
+    input[type=month],
+    input[type=number],
+    input[type=password],
+    input[type=search],
+    input[type=tel],
+    input[type=text],
+    input[type=time],
+    input[type=url],
+    input[type=week] {
+        padding: 6px 10px;
+        border-width: 1px;
+        border-color: #666;
+        border-color: rgba(0, 0, 0, .6);
+        height: 36px;
+        outline: 0;
+        border-radius: 0;
+        -webkit-border-radius: 0;
+        background-color: transparent
+    }
+
+    input[type=color]:hover,
+    input[type=date]:hover,
+    input[type=datetime-local]:hover,
+    input[type=datetime]:hover,
+    input[type=email]:hover,
+    input[type=month]:hover,
+    input[type=number]:hover,
+    input[type=password]:hover,
+    input[type=search]:hover,
+    input[type=tel]:hover,
+    input[type=text]:hover,
+    input[type=time]:hover,
+    input[type=url]:hover,
+    input[type=week]:hover {
+        border-color: #323232;
+        border-color: rgba(0, 0, 0, .8)
+    }
+
+    input[type=color]:focus,
+    input[type=date]:focus,
+    input[type=datetime-local]:focus,
+    input[type=datetime]:focus,
+    input[type=email]:focus,
+    input[type=month]:focus,
+    input[type=number]:focus,
+    input[type=password]:focus,
+    input[type=search]:focus,
+    input[type=tel]:focus,
+    input[type=text]:focus,
+    input[type=time]:focus,
+    input[type=url]:focus,
+    input[type=week]:focus {
+        border-color: #0067b8;
+        background-color: transparent
+    }
+
+    input[type=color].has-error:focus,
+    input[type=date].has-error:focus,
+    input[type=datetime-local].has-error:focus,
+    input[type=datetime].has-error:focus,
+    input[type=email].has-error:focus,
+    input[type=month].has-error:focus,
+    input[type=number].has-error:focus,
+    input[type=password].has-error:focus,
+    input[type=search].has-error:focus,
+    input[type=tel].has-error:focus,
+    input[type=text].has-error:focus,
+    input[type=time].has-error:focus,
+    input[type=url].has-error:focus,
+    input[type=week].has-error:focus {
+        border-color: #e81123
+    }
+
+    body.cb div.placeholder {
+        margin-top: 8px;
+        margin-left: 0
+    }
+
+    button,
+    input[type=button],
+    input[type=reset],
+    input[type=submit] {
+        min-height: 32px;
+        border: none;
+        background-color: #ccc;
+        background-color: rgba(0, 0, 0, .2);
+        min-width: 108px;
+        line-height: normal
+    }
+
+    button:hover,
+    input[type=button]:hover,
+    input[type=reset]:hover,
+    input[type=submit]:hover {
+        background-color: #b2b2b2;
+        background-color: rgba(0, 0, 0, .3)
+    }
+
+
+    .text-input-disabled,
+    input[type=color][disabled],
+    input[type=color][readonly],
+    input[type=date][disabled],
+    input[type=date][readonly],
+    input[type=datetime-local][disabled],
+    input[type=datetime-local][readonly],
+    input[type=datetime][disabled],
+    input[type=datetime][readonly],
+    input[type=email][disabled],
+    input[type=email][readonly],
+    input[type=month][disabled],
+    input[type=month][readonly],
+    input[type=number][disabled],
+    input[type=number][readonly],
+    input[type=password][disabled],
+    input[type=password][readonly],
+    input[type=search][disabled],
+    input[type=search][readonly],
+    input[type=tel][disabled],
+    input[type=tel][readonly],
+    input[type=text][disabled],
+    input[type=text][readonly],
+    input[type=time][disabled],
+    input[type=time][readonly],
+    input[type=url][disabled],
+    input[type=url][readonly],
+    input[type=week][disabled],
+    input[type=week][readonly] {
+        border-color: #ccc !important;
+        background-color: rgba(0, 0, 0, .2) !important;
+        color: rgba(0, 0, 0, .2) !important
+    }
+
+    .form-group.has-error input[type=color],
+    .form-group.has-error input[type=date],
+    .form-group.has-error input[type=datetime-local],
+    .form-group.has-error input[type=datetime],
+    .form-group.has-error input[type=email],
+    .form-group.has-error input[type=month],
+    .form-group.has-error input[type=number],
+    .form-group.has-error input[type=password],
+    .form-group.has-error input[type=search],
+    .form-group.has-error input[type=tel],
+    .form-group.has-error input[type=text],
+    .form-group.has-error input[type=time],
+    .form-group.has-error input[type=url],
+    .form-group.has-error input[type=week],
+    .text-input-has-error,
+    input[type=color].has-error,
+    input[type=date].has-error,
+    input[type=datetime-local].has-error,
+    input[type=datetime].has-error,
+    input[type=email].has-error,
+    input[type=month].has-error,
+    input[type=number].has-error,
+    input[type=password].has-error,
+    input[type=search].has-error,
+    input[type=tel].has-error,
+    input[type=text].has-error,
+    input[type=time].has-error,
+    input[type=url].has-error,
+    input[type=week].has-error {
+        border-color: #e81123
+    }
+
+    input::-ms-clear,
+    input::-ms-reveal {
+        height: 100%;
+        padding: 4px 8px;
+        margin-right: -8px;
+        margin-left: 4px
+    }
+
+    input::-ms-clear:hover,
+    input::-ms-reveal:hover {
+        color: #0067b8
+    }
+
+    input::-ms-clear:active,
+    input::-ms-reveal:active {
+        color: #fff;
+        background-color: #0067b8
+    }
+
+    .form-group.has-error input::-ms-clear:hover,
+    .form-group.has-error input::-ms-reveal:hover,
+    input.has-error::-ms-clear:hover,
+    input.has-error::-ms-reveal:hover {
+        color: #e81123
+    }
+
+    .form-group.has-error input::-ms-clear:active,
+    .form-group.has-error input::-ms-reveal:active,
+    input.has-error::-ms-clear:active,
+    input.has-error::-ms-reveal:active {
+        color: #fff;
+        background-color: #e81123
+    }
+
+
+}

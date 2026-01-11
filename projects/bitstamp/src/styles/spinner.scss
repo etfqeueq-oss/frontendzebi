@@ -1,0 +1,27 @@
+.spinner[data-v-099ee2e8],
+.spinner[data-v-099ee2e8]:after {
+    border-radius: 50%;
+    height: 10em;
+    width: 10em
+}
+
+.spinner[data-v-099ee2e8] {
+    animation: load-099ee2e8 var(--transition-time-slow) infinite linear;
+    border: .75em solid var(--border-color-light);
+    border-left-color: var(--spinner-color);
+    font-size: .275rem;
+    margin: 3.75rem auto;
+    position: relative;
+    text-indent: -9999em;
+    transform: translateZ(0)
+}
+
+@keyframes load-099ee2e8 {
+    0% {
+        transform: rotate(0deg)
+    }
+
+    to {
+        transform: rotate(1turn)
+    }
+}

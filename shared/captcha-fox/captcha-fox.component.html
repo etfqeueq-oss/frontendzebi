@@ -1,0 +1,72 @@
+<div class="captcha" id="64a7d97c4bba98">
+  <div id="cf-widget-64a7d97c4bba98" [style]="style">
+    <div
+      class="cf-button cf-lyowlz"
+      [class.cf-success]="state === 'resolved'"
+      (click)="resolve()"
+      lang="en"
+    >
+      <div
+        [class.cf-checkbox-wrapper__check]="state === 'resolved'"
+        class="cf-checkbox-wrapper cf-lyowlz"
+        id="cf-pulse"
+      >
+        @if (state !== 'resolved') {
+        <div
+          class="cf-checkbox cf-checkbox-circle false cf-lyowlz"
+          [class.cf-checkbox-pulse]="state === 'resolving'"
+          tabindex="0"
+          role="checkbox"
+          aria-checked="false"
+          aria-live="assertive"
+          aria-labelledby="cf-a11y-prompt"
+        ></div>
+        } @if (state === 'resolved') {
+        <app-icon family="mdi" name="check" style="color: var(--cf-success)" />
+        }
+      </div>
+      <div class="cf-button__prompts cf-lyowlz">
+        <div class="cf-button__label cf-lyowlz">{{ texts[0] }}</div>
+      </div>
+      <div class="cf-lyowlz" style="z-index: 1">
+        <p
+          aria-label="Visit captchafox.com for more information."
+          class="cf-button__logo cf-lyowlz"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="30"
+            height="30"
+            viewBox="0 0 512 512"
+            class="cf-button__logo cf-lyowlz"
+            aria-hidden="true"
+            role="img"
+          >
+            <g>
+              <ellipse
+                style="cx: 256; cy: 256.294; fill: currentColor; rx: 239; ry: 236.294"
+                cx="256"
+                cy="256.294"
+                fill="currentColor"
+                rx="239"
+                ry="236.294"
+              ></ellipse>
+              <path
+                fill="rgb(255,255,255)"
+                fill-rule="evenodd"
+                d="M92.47368842 282.41344089l45.94954585 15.9178263 121.63115076 111.42478413L360.06222011 308.9431514l59.46411815-29.18268155-27.02914461-39.79456576 16.21748676-119.38369729-86.49326276 95.50695783h-130.0365555l-78.08785803-95.50695783 6.29581295 116.4727985-27.91912865 45.3584356z"
+                style="
+                  fill: rgb(255, 255, 255);
+                  fill-rule: evenodd;
+                  d: path(
+                    'M 92.4737 282.413 l 45.9495 15.9178 l 121.631 111.425 L 360.062 308.943 l 59.4641 -29.1827 l -27.0291 -39.7946 l 16.2175 -119.384 l -86.4933 95.507 h -130.037 l -78.0879 -95.507 l 6.29581 116.473 l -27.9191 45.3584 Z'
+                  );
+                "
+              ></path>
+            </g>
+          </svg>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

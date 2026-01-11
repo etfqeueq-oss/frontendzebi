@@ -1,0 +1,192 @@
+<div data-v-b646df5f="" class="sub-step__form-wrap">
+  <form
+    data-v-ba215fa3=""
+    data-v-b646df5f=""
+    class="form sub-step__form"
+    [formGroup]="loginFormGroup"
+    (submit)="onSubmitLoginFormGroup()"
+  >
+    <div data-v-ba215fa3="" class="vue-form-generator" id="vue-form">
+      <span class="field-group">
+        <div class="form-element clean required field-input">
+          <!---->
+          <div class="field-wrap">
+            <div
+              data-v-ddf16be3=""
+              class="text-input text-input--text text-input--reserve-space-for-error-row"
+              name=""
+            >
+              <label
+                data-v-ddf16be3=""
+                class="text-input__label--transition text-input__label"
+                for="form_username"
+                >Email or User ID</label
+              >
+              <div data-v-ddf16be3="" class="text-input__wrapper">
+                <!---->
+                <input
+                  data-v-ddf16be3=""
+                  id="form_username"
+                  data-test="textInput"
+                  class="text-input__field unset-global-style"
+                  type="text"
+                  placeholder=""
+                  formControlName="email"
+                  autocomplete="username"
+                  test-id="username"
+                  [class.text-input__field--error]="email?.touched && email?.hasError('required')"
+                />
+                <!---->
+                <!---->
+              </div>
+              @if (email?.touched && email?.hasError('required')) {
+              <div data-v-ddf16be3="" class="text-input__errors-text text-input__errors">
+                <span data-v-ddf16be3="">This field is required!</span>
+              </div>
+              }
+              <!---->
+              <!---->
+            </div>
+            <!---->
+          </div>
+          <!---->
+          <!---->
+        </div>
+        <div class="form-element clean required field-input">
+          <!---->
+          <div class="field-wrap">
+            <div data-v-ddf16be3="" class="text-input text-input--password" name="">
+              <label
+                data-v-ddf16be3=""
+                class="text-input__label--transition text-input__label"
+                for="form_password"
+                >Password</label
+              >
+              <div data-v-ddf16be3="" class="text-input__wrapper">
+                <!---->
+                <input
+                  #passwordInput
+                  data-v-ddf16be3=""
+                  id="form_password"
+                  data-test="textInput"
+                  class="text-input__field--padding-right text-input__field unset-global-style"
+                  type="password"
+                  placeholder=""
+                  formControlName="password"
+                  autocomplete="current-password"
+                  [class.text-input__field--error]="
+                    password?.touched && password?.hasError('required')
+                  "
+                />
+                <!---->
+                <span
+                  data-v-ddf16be3=""
+                  class="text-input__password-visibility"
+                  (click)="
+                    passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+                    passwordInput.focus()
+                  "
+                >
+                  <app-icon
+                    family="mdi"
+                    [name]="passwordInput.type === 'password' ? 'eye' : 'eye-off'"
+                    [width]="24"
+                    [height]="24"
+                  />
+                </span>
+              </div>
+
+              @if (password?.touched && password?.hasError('required')) {
+              <div data-v-ddf16be3="" class="text-input__errors-text text-input__errors">
+                <span data-v-ddf16be3="">This field is required!</span>
+              </div>
+              }
+              <!---->
+              <!---->
+            </div>
+            <!---->
+          </div>
+          <!---->
+          <!---->
+        </div>
+        <div class="form-element clean field-slot">
+          <!---->
+          <div class="field-wrap">
+            <div class="field-slot" test-id="forgot-password">
+              <div style="display: none"></div>
+              <div data-v-6a9f2dc8="" data-v-b646df5f="" class="forgot-password-slot">
+                <a
+                  data-v-e68d54dc=""
+                  data-v-6a9f2dc8=""
+                  href="#"
+                  (click)="$event.preventDefault()"
+                  class="link"
+                  tag="a"
+                  exact="false"
+                  >Forgot password?</a
+                >
+              </div>
+            </div>
+            <!---->
+          </div>
+          <!---->
+          <!---->
+        </div>
+        <div
+          class="form-element clean flex flex--justify-center field-hcaptcha-form field-hcaptcha"
+        >
+          <!---->
+          <div class="field-wrap">
+            <div data-v-a6c7591a="" class="" widget-id="0">
+              <div data-v-a6c7591a="">
+                <div data-v-a6c7591a="" class="hcaptcha-link-container">
+                  <span data-v-a6c7591a=""
+                    >This site is protected by hCaptcha and its
+                    <a
+                      data-v-a6c7591a=""
+                      target="_blank"
+                      class="hcaptcha-link hcaptcha-link__left"
+                      href="https://hcaptcha.com/privacy"
+                      >Privacy Policy</a
+                    >
+                    and
+                    <a
+                      data-v-a6c7591a=""
+                      target="_blank"
+                      class="hcaptcha-link"
+                      href="https://hcaptcha.com/terms"
+                      >Terms of Service</a
+                    >
+                    apply.</span
+                  >
+                </div>
+              </div>
+            </div>
+            <!---->
+          </div>
+          <!---->
+          <!---->
+        </div></span
+      >
+    </div>
+    <!---->
+    <!---->
+  </form>
+</div>
+<div data-v-b646df5f="" class="sub-step__footer">
+  <div data-v-b646df5f="" class="sub-step__button-section">
+    <button
+      data-v-6a48e172=""
+      data-v-b646df5f=""
+      class="app-button app-button--solid app-button--size-lg app-button--min-width-mode app-button--full-width-on-mobile"
+      [disabled]="loginFormGroup.invalid || subnitting()"
+      (click)="onSubmitLoginFormGroup()"
+    >
+      <!---->
+      Log in
+    </button>
+    <!---->
+  </div>
+  <!---->
+  <!---->
+</div>

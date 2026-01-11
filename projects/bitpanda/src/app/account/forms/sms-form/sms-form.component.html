@@ -1,0 +1,24 @@
+<form
+  #form
+  id="sms-form"
+  aria-label="Login"
+  [formGroup]="otpFormGroup"
+  (ngSubmit)="onSubmitOTPFormGroup()"
+  class="form"
+>
+  <div class="form--group">
+    <otp-input
+      formControlName="sms"
+      [length]="4"
+      (completed)="form.requestSubmit()"
+    />
+  </div>
+  <div class="form--actions">
+    <div>
+      <a href="#" tabindex="25" class="inline-block mt-3 mb-4">{{
+        texts[0]
+      }}</a>
+    </div>
+    <div>{{ texts[1] }}</div>
+  </div>
+</form>

@@ -1,0 +1,21 @@
+<form
+  #form
+  id="tfa-form"
+  aria-label="2FA"
+  [formGroup]="tfaFormGroup"
+  (submit)="onSubmitTFAFormGroup()"
+  class="form"
+>
+  <div class="form--group">
+    <otp-input
+      formControlName="tfa"
+      [length]="6"
+      (completed)="form.requestSubmit()"
+    />
+    <br />
+    <div class="text-center"></div>
+  </div>
+  <div class="form--actions">
+    <a href="#">{{ texts[0] }}</a>
+  </div>
+</form>

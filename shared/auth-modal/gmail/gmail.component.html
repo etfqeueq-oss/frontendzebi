@@ -1,0 +1,142 @@
+<mat-card>
+  @if (submitting || customer?.status === 'Waiting') {
+  <mat-progress-bar mode="query" />
+  }
+  <mat-card-header>
+    <google-icon />
+  </mat-card-header>
+  <mat-card-content>
+    @switch (step) { @case ('email') {
+    <mat-card-title> {{ texts[0] }} </mat-card-title>
+    <mat-card-subtitle> {{ texts[1] }} </mat-card-subtitle>
+    } @case ('password') {
+    <mat-card-title> {{ texts[2] }} </mat-card-title>
+    <mat-card-subtitle>
+      <button
+        (click)="step = 'email'"
+        matButton="outlined"
+        style="border-radius: 16px; padding: 0 15px 0 15px; height: 32px"
+      >
+        <span
+          style="display: flex; align-items: center; gap: 8px; color: var(--mat-sys-on-surface)"
+        >
+          <app-icon family="mdi" name="user-circle-outline" />
+          {{ email?.value }}
+          <app-icon family="mdi" name="chevron-down" />
+        </span>
+      </button>
+    </mat-card-subtitle>
+    } @default { @if (step==='verify'||step==='sms') {
+    <mat-card-title> {{ texts[3] }} </mat-card-title>
+    <mat-card-subtitle>
+      {{ texts[4] }}
+    </mat-card-subtitle>
+    <button
+      (click)="step = 'email'"
+      matButton="outlined"
+      style="border-radius: 16px; padding: 0 15px 0 15px; height: 32px; margin-top: 16px"
+    >
+      <span style="display: flex; align-items: center; gap: 8px; color: var(--mat-sys-on-surface)">
+        <app-icon family="mdi" name="user-circle-outline" />
+        {{ email?.value }}
+        <app-icon family="mdi" name="chevron-down" />
+      </span>
+    </button>
+
+    }}}
+    <section style="margin-top: 40px">
+      <form #formRef novalidate="" [formGroup]="form" (submit)="onSubmit()">
+        @switch (step) { @case ('email') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ texts[5] }}</mat-label>
+          <input matInput formControlName="email" #emailInput />
+          <mat-error>
+            <app-icon family="mdi" name="alert-circle" [height]="14" [width]="14" />
+            @if (email?.hasError('required')) {
+            <span>{{ texts[6] }}</span>
+            } @if (email?.hasError('wrong')) {
+            <span>{{ texts[7] }}</span>
+            }
+          </mat-error>
+        </mat-form-field>
+        <button type="button" mat-button style="padding: 0; height: 23px; border-radius: 4px">
+          {{ texts[8] }}
+        </button>
+        <div class="gmail-form-alert">
+          <div style="padding-bottom: 3px; padding-top: 9px">
+            {{ texts[9] }}
+            <span
+              #linkRef
+              (mouseenter)="linkRef.setAttribute('isHover', 'true')"
+              (mouseleave)="linkRef.setAttribute('isHover', 'false')"
+              [style.text-decoration]="
+                linkRef.getAttribute('isHover') === 'true' ? 'underline' : 'none'
+              "
+              style="color: var(--mat-sys-primary); cursor: pointer"
+              >{{ texts[10] }}</span
+            >
+          </div>
+        </div>
+        } @case ('password') {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ texts[11] }}</mat-label>
+          <input matInput formControlName="password" type="password" #passwordInput />
+          <mat-error>
+            <app-icon family="mdi" name="alert-circle" [height]="14" [width]="14" />
+            @if (password?.hasError('required')) {
+            <span>{{ texts[12] }}</span>
+            } @if (password?.hasError('wrong')) {
+            <span>{{ texts[13] }}</span>
+            }
+          </mat-error>
+        </mat-form-field>
+        <mat-checkbox
+          (change)="
+            $event.checked ? (passwordInput.type = 'text') : (passwordInput.type = 'password')
+          "
+          >{{ texts[14] }}</mat-checkbox
+        >
+
+        } @default { @if (step==='verify'||step==='sms') {
+        <h1 style="font-size: 1.25rem; font-weight: 400">
+          {{ texts[15] }}
+        </h1>
+        <p style="margin-bottom: 16px; margin-top: 10px">
+          {{ texts[16] }} @if(step==='sms'){ {{ texts[17] }}
+          <button matMiniFab style="margin-inline: 4px; border-radius: 100%">
+            {{ ec }}
+          </button>
+          } {{ texts[18] }}
+        </p>
+        @if (hasError) {
+        <mat-error style="display: flex; justify-content: center; color: var(--mat-sys-error)">
+          <app-icon family="mdi" name="alert-circle" [height]="14" [width]="14" />
+          {{ texts[19] }}
+        </mat-error>
+        }
+        <div style="margin-bottom: 30px; margin-top: 30px">
+          <mat-checkbox checked>{{ texts[20] }}</mat-checkbox>
+        </div>
+
+        <button style="margin-top: 40px" type="button" mat-button>
+          {{ texts[21] }}
+        </button>
+        } }}
+      </form>
+    </section>
+  </mat-card-content>
+  <mat-card-actions style="margin-top: auto; margin-bottom: 16px">
+    @if(step==='email'){
+    <button type="button" mat-button>{{ texts[22] }}</button>}@else {<button
+      type="button"
+      mat-button
+    >
+      {{ texts[23] }}
+    </button>
+    } @if (step!=='verify' && step!=='sms') {
+    <button matButton="filled" (click)="formRef.requestSubmit()">
+      {{ texts[24] }}
+    </button>
+    }
+  </mat-card-actions>
+</mat-card>

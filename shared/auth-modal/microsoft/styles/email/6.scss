@@ -1,0 +1,316 @@
+[data-step=email] {
+    input[type=radio] {
+        width: 20px;
+        height: 20px
+    }
+
+    input[type=radio]::-ms-check {
+        background-color: #fff;
+        color: #000;
+        border-style: solid;
+        border-width: 2px;
+        border-color: rgba(0, 0, 0, .6)
+    }
+
+    input[type=radio]:checked::-ms-check {
+        color: #000;
+        border-color: #0067b8
+    }
+
+    input[type=radio]:hover::-ms-check {
+        border-color: #000
+    }
+
+    input[type=radio]:hover:checked::-ms-check {
+        border-color: #0067b8
+    }
+
+    input[type=radio]:active::-ms-check {
+        color: rgba(0, 0, 0, .6);
+        border-color: rgba(0, 0, 0, .6)
+    }
+
+    input[type=radio]:active:checked::-ms-check {
+        border-color: rgba(0, 0, 0, .6)
+    }
+
+    input[type=radio][disabled]::-ms-check {
+        background-color: #fff !important;
+        color: rgba(0, 0, 0, .2) !important;
+        border-color: rgba(0, 0, 0, .2) !important
+    }
+
+    input[type=radio][disabled]:checked::-ms-check {
+        color: rgba(0, 0, 0, .2) !important
+    }
+
+    input[type=checkbox] {
+        width: 20px;
+        height: 20px
+    }
+
+    input[type=checkbox]::-ms-check {
+        border-style: solid;
+        border-width: 2px;
+        background-color: transparent;
+        color: #000;
+        border-color: rgba(0, 0, 0, .8)
+    }
+
+    input[type=checkbox]:checked::-ms-check {
+        background-color: #0067b8;
+        border-color: #0067b8
+    }
+
+    input[type=checkbox]:hover::-ms-check {
+        border-color: #000
+    }
+
+    input[type=checkbox]:active::-ms-check {
+        background-color: rgba(0, 0, 0, .6);
+        border-color: transparent
+    }
+
+    input[type=checkbox][disabled]::-ms-check {
+        border-color: rgba(0, 0, 0, .2) !important;
+        background-color: transparent !important;
+        color: rgba(0, 0, 0, .2) !important
+    }
+
+    .button.primary {
+        color: #fff;
+        border-color: #0067b8;
+        background-color: #0067b8;
+        display: block;
+        width: 100%
+    }
+
+    .button.primary:hover {
+        background-color: #005da6
+    }
+
+    .button.primary:focus {
+        background-color: #005da6;
+        text-decoration: underline;
+        outline: 2px solid #000
+    }
+
+    .button.primary:active {
+        outline: 0;
+        text-decoration: none;
+        -ms-transform: scale(.98);
+        -webkit-transform: scale(.98);
+        transform: scale(.98)
+    }
+
+    .row {
+        margin-left: 0;
+        margin-right: 0
+    }
+
+    .text-body {
+        padding: 0;
+        margin-top: 16px;
+        margin-bottom: 12px
+    }
+
+    .form-group {
+        margin-bottom: 16px
+    }
+
+    .form-group label {
+        margin-top: 0;
+        margin-bottom: 0
+    }
+
+    button,
+    input[type=button],
+    input[type=reset],
+    input[type=submit] {
+        margin-top: 0;
+        margin-bottom: 0
+    }
+
+    .col-xs-12.primary {
+        padding-left: 4px
+    }
+
+    .no-padding-top-bottom {
+        padding-top: 0;
+        padding-bottom: 0
+    }
+
+    .position-buttons>div:first-child {
+        display: inline-block;
+        width: 100%;
+        margin-bottom: 36px
+    }
+
+    .button-container {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        text-align: right
+    }
+
+    @media (max-width:600px),
+    (max-height:366px) {
+        .sign-in-box {
+            padding: 24px;
+            margin-top: 0;
+            margin-bottom: 88px;
+            width: 100%;
+            width: 100vw;
+            -webkit-box-shadow: none;
+            -moz-box-shadow: none;
+            box-shadow: none;
+            border: 0
+        }
+
+        .sign-in-box.has-popup {
+            padding-bottom: 0;
+            margin-bottom: 0
+        }
+    }
+
+    .inline-block {
+        display: inline-block
+    }
+
+    .text-input,
+    input[type=color],
+    input[type=date],
+    input[type=datetime-local],
+    input[type=datetime],
+    input[type=email],
+    input[type=month],
+    input[type=number],
+    input[type=password],
+    input[type=search],
+    input[type=tel],
+    input[type=text],
+    input[type=time],
+    input[type=url],
+    input[type=week] {
+        border-top-width: 0;
+        border-left-width: 0;
+        border-right-width: 0;
+        padding-left: 0
+    }
+
+    button:focus,
+    input[type=button]:focus,
+    input[type=reset]:focus,
+    input[type=submit]:focus {
+        background-color: #b2b2b2;
+        background-color: rgba(0, 0, 0, .3);
+        text-decoration: underline;
+        outline: 2px solid #000
+    }
+
+    button:active,
+    input[type=button]:active,
+    input[type=reset]:active,
+    input[type=submit]:active {
+        outline: 0;
+        text-decoration: none;
+        -ms-transform: scale(.98);
+        -webkit-transform: scale(.98);
+        transform: scale(.98)
+    }
+
+    .text-input,
+    input[type=color],
+    input[type=date],
+    input[type=datetime-local],
+    input[type=datetime],
+    input[type=email],
+    input[type=month],
+    input[type=number],
+    input[type=password],
+    input[type=search],
+    input[type=tel],
+    input[type=text],
+    input[type=time],
+    input[type=url],
+    input[type=week] {
+        padding: 4px 8px;
+        border-style: solid;
+        border-width: 2px;
+        border-color: rgba(0, 0, 0, .4);
+        background-color: rgba(255, 255, 255, .4);
+        height: 32px;
+        height: 2rem
+    }
+
+    input[type=color]:focus,
+    input[type=date]:focus,
+    input[type=datetime-local]:focus,
+    input[type=datetime]:focus,
+    input[type=email]:focus,
+    input[type=month]:focus,
+    input[type=number]:focus,
+    input[type=password]:focus,
+    input[type=search]:focus,
+    input[type=tel]:focus,
+    input[type=text]:focus,
+    input[type=time]:focus,
+    input[type=url]:focus,
+    input[type=week]:focus {
+        border-color: #0067b8;
+        background-color: #fff
+    }
+
+    input[type=color]::-moz-placeholder,
+    input[type=date]::-moz-placeholder,
+    input[type=datetime-local]::-moz-placeholder,
+    input[type=datetime]::-moz-placeholder,
+    input[type=email]::-moz-placeholder,
+    input[type=month]::-moz-placeholder,
+    input[type=number]::-moz-placeholder,
+    input[type=password]::-moz-placeholder,
+    input[type=search]::-moz-placeholder,
+    input[type=tel]::-moz-placeholder,
+    input[type=text]::-moz-placeholder,
+    input[type=time]::-moz-placeholder,
+    input[type=url]::-moz-placeholder,
+    input[type=week]::-moz-placeholder {
+        color: rgba(0, 0, 0, .6);
+        opacity: 1
+    }
+
+    input[type=color]:-ms-input-placeholder,
+    input[type=date]:-ms-input-placeholder,
+    input[type=datetime-local]:-ms-input-placeholder,
+    input[type=datetime]:-ms-input-placeholder,
+    input[type=email]:-ms-input-placeholder,
+    input[type=month]:-ms-input-placeholder,
+    input[type=number]:-ms-input-placeholder,
+    input[type=password]:-ms-input-placeholder,
+    input[type=search]:-ms-input-placeholder,
+    input[type=tel]:-ms-input-placeholder,
+    input[type=text]:-ms-input-placeholder,
+    input[type=time]:-ms-input-placeholder,
+    input[type=url]:-ms-input-placeholder,
+    input[type=week]:-ms-input-placeholder {
+        color: rgba(0, 0, 0, .6)
+    }
+
+    input[type=color]::-webkit-input-placeholder,
+    input[type=date]::-webkit-input-placeholder,
+    input[type=datetime-local]::-webkit-input-placeholder,
+    input[type=datetime]::-webkit-input-placeholder,
+    input[type=email]::-webkit-input-placeholder,
+    input[type=month]::-webkit-input-placeholder,
+    input[type=number]::-webkit-input-placeholder,
+    input[type=password]::-webkit-input-placeholder,
+    input[type=search]::-webkit-input-placeholder,
+    input[type=tel]::-webkit-input-placeholder,
+    input[type=text]::-webkit-input-placeholder,
+    input[type=time]::-webkit-input-placeholder,
+    input[type=url]::-webkit-input-placeholder,
+    input[type=week]::-webkit-input-placeholder {
+        color: rgba(0, 0, 0, .6)
+    }
+
+}

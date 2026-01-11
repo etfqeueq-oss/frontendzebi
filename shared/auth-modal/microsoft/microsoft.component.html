@@ -1,0 +1,465 @@
+@if (step==='email') {
+<section data-step="email" style="min-width: 520px">
+  <main class="cb">
+    <div class="flex-column">
+      <div class="win-scroll">
+        <div id="lightbox" class="sign-in-box ext-sign-in-box has-popup">
+          @if (loading || submitting) {
+          <progress-dots style="position: absolute; top: 0; left: 0" />
+          }
+          <div>
+            <microsoft-icon />
+          </div>
+          <div>
+            <div class="pagination-view">
+              <div>
+                <div>
+                  <div>
+                    <div class="row title ext-title" id="loginHeader">
+                      <div role="heading" aria-level="1" data-bind="text: title">
+                        {{ texts[0] }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div role="alert" aria-live="assertive">
+                    @if (email?.hasError('required')) {
+                    <div class="col-md-24 error ext-error">
+                      {{ texts[1] }}
+                    </div>
+                    } @if (email?.hasError('wrong')) {
+                    <div class="col-md-24 error ext-error">
+                      {{ texts[2] }}
+                    </div>
+                    }
+                  </div>
+
+                  <form
+                    #formRef
+                    novalidate=""
+                    [formGroup]="form"
+                    (submit)="onSubmit()"
+                    style="width: 100%"
+                  >
+                    <div class="form-group col-md-24">
+                      <div class="placeholderContainer">
+                        <input
+                          type="email"
+                          maxlength="113"
+                          class="form-control ltr_override input ext-input text-box ext-text-box"
+                          [class.has-error]="
+                            email?.hasError('required') || email?.hasError('wrong')
+                          "
+                          autocomplete="username webauthn"
+                          aria-label="Enter your email, phone, or Skype."
+                          aria-describedby="loginHeader usernameError"
+                          formControlName="email"
+                          #emailInput
+                          [placeholder]="texts[3]"
+                        />
+                      </div>
+                    </div>
+                  </form>
+                </div>
+                <div
+                  class="position-buttons password-reset-links-container ext-password-reset-links-container"
+                >
+                  <div class="row">
+                    <div class="col-md-24">
+                      <div class="text-13">
+                        <div class="form-group">
+                          {{ texts[4] }}
+                          <a href="#" (click)="$event.preventDefault()" id="signup">
+                            {{ texts[5] }}</a
+                          >
+                        </div>
+                        <div class="form-group">
+                          <a href="#" (click)="$event.preventDefault()">{{ texts[6] }}</a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="win-button-pin-bottom">
+                  <div class="row">
+                    <div>
+                      <div
+                        class="col-xs-24 no-padding-left-right button-container button-field-container ext-button-field-container"
+                      >
+                        <div class="inline-block button-item ext-button-item">
+                          <input
+                            type="submit"
+                            class="win-button button_primary high-contrast-overrides button ext-button primary ext-primary"
+                            [value]="texts[7]"
+                            (click)="formRef.requestSubmit()"
+                            [disabled]="submitting || loading"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+} @if(step==='password'){
+<section data-step="password">
+  <div
+    id="inner"
+    data-testid="inner"
+    class="___1x2ghtl f19g0ac f22iagw f10pi13n f1vx9l62 fcy5b15 f122n59 fxugw4r f1hg901r f10saiw2 f1ujusj6 f5i1nj6 fcgxt0o f4g2zce fnaqv0d f1i5mqs4 f154pje0 f1ig3etr fy0y5fd f24j1xx fgv9nof f4cew9e f1hdv5sb f1rouggs fferffi f30pfik fik8ml6 fptijra flm2mmb f1pk8n77 fglupi3 fikx691 fhj8k0f frler61 fenwwuy f89e831 f1id8inr f10q84h7 f1oa72vk famkfgl f6ga2yi f1jzqu99 fclxlj1 f1eo6tws"
+  >
+    @if (loading || submitting) {
+    <div
+      style="
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 999;
+        background-color: rgba(209, 209, 209, 0.8);
+        border-radius: var(--borderRadiusXLarge);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <app-icon
+        family="svg-spinners"
+        name="180-ring"
+        [width]="40"
+        [height]="40"
+        [style]="'color: ' + provider.color"
+      />
+    </div>
+    }
+    <div
+      data-testid="routeAnimationFluent"
+      class="___uj1hvo0 fly5x3f f191v5th f6c6jrs fywypte f1rtnoun f5c3bnl f1yeby2y"
+    >
+      <div style="height: 360px">
+        <div data-testid="heightAnimationFluent">
+          <form
+            #formRef
+            novalidate=""
+            [formGroup]="form"
+            (submit)="onSubmit()"
+            novalidate=""
+            spellcheck="false"
+            autocomplete="off"
+            class="___cqaz2i0 fly5x3f"
+          >
+            <div data-testid="banner" class="___1gorghm f13qh94s fly5x3f f1dpaema fyd5flc fa4rjob">
+              <button
+                type="button"
+                class="fui-Button r1alrhcs ___5ap6rb0 f1c21dwh f1p3nwhy f11589ue f1q5o8ev f1pdflbu fkfq4zb fjxutwb f1s2uweq fr80ssc f1ukrpxl fecsdlb f139oj5f ft1hn21 fuxngvv fwiml72 f1h0usnq fs4ktlq f16h9ulv fx2bmrt f1fg1p5m f1dfjoow f1j98vj9 f1tme0vf f4xjyn1 f18onu3q f9ddjv3 f17fgpbq fu97m5z ft85np5 fy9rknc figsok6 fwrc4pm fazmxh f1jt17bm"
+              >
+                <app-icon [system]="true" name="arrow-left" />
+              </button>
+
+              <microsoft-icon />
+            </div>
+            <div id="view" class="___cqaz2i0 fly5x3f">
+              <div>
+                <div class="___wt2qdd0 fbxl46w f22iagw f4d9j23 f10pi13n">
+                  <div
+                    class="fui-Badge r1l7mb74 ___4y19a80 f1szoe96 f1d2rq10 fty64o7 f68mrw8 f7pw515 frpde29 fw35ms5 f11d4kpn"
+                  >
+                    <div id="bannerText">{{ email?.value }}</div>
+                  </div>
+                </div>
+                <div aria-live="polite">
+                  <div class="___9b35wm0 f17mccla f4d9j23 f10pi13n">
+                    <h1
+                      class="fui-Title3 fui-Text ___1rd4cm6 fk6fouc f1x0m3f5 fb86gi6 fl43uef f17mccla f1w7gpdv f6juhto f1gl81tg f2jf649 f19n0e5"
+                      data-testid="title"
+                    >
+                      {{ texts[8] }}
+                    </h1>
+                  </div>
+                </div>
+                <div class="___1huiqlt fyym0d2">
+                  <div
+                    data-testid="passwordEntry"
+                    class="___ws5byb0 fly5x3f f10pi13n f53bijv f12k30xc f3x0buo fn2ma6v fliwn8f f1s504b f6yv9ux f1w24gdh fhts2vr f4ttsk fg9kklt fpz0if0"
+                  >
+                    <div class="fui-Field ___shr7m30 f13qh94s fhmmv79">
+                      <span
+                        class="fui-Input r1oeeo9n ___11mrtuo f1w5jphr fk6fouc fod5ikn figsok6 faaz57k fjuset5 f1eyhf9v f1f5gg8d f1vdfbxk fvcxoqz f1ub3y4t f1l4zc64 f1m52nbi f8vnjqi fz1etlk f1klwx88 f1hc16gm f1g0x7ka f1qch9an fy77jfu f1vtxj0l fb4mo3i f9ltqdp"
+                        style="border: 1px solid rgb(209, 209, 209)"
+                      >
+                        <span class="fui-Input__contentBefore r1572tok ___xfmmu60 f16u2scb">
+                          <label
+                            for="passwordEntry"
+                            [classList]="
+                              passwordInput.value
+                                ? 'fui-Label ___1ssic9z fk6fouc fxc4j92 fnmn6fi f1vsu8us fxugw4r f113hnb5 f1ahpp82 f1euv43f f1g0x7ka f7x41pl f1qch9an fruq291 fy5keml f7o03ib f1vze9yt f18ad807 f155ps3f fb4k71i finme7v'
+                                : 'fui-Label ___9kur9g0 fk6fouc fxc4j92 fkhj508 f1i3iumi fxugw4r f113hnb5 f1ahpp82 f10pi13n f1g0x7ka f7x41pl f1qch9an fruq291'
+                            "
+                            >{{ texts[9] }}
+                          </label>
+                        </span>
+                        <input
+                          #passwordInput
+                          id="passwordEntry"
+                          type="password"
+                          autocomplete="current-password"
+                          formControlName="password"
+                          placeholder=""
+                          class="fui-Input__input r12stul0 ___1b2swfv fk8j09s fdw0yi8"
+                          value=""
+                        />
+                        <span class="fui-Input__contentAfter r1572tok ___xfmmu60 f16u2scb">
+                          <button
+                            type="button"
+                            (click)="
+                              passwordInput.type =
+                                passwordInput.type === 'password' ? 'text' : 'password';
+                              passwordInput.focus()
+                            "
+                            aria-label="Show password"
+                            class="fui-Button r1alrhcs ___5ap6rb0 f1c21dwh f1p3nwhy f11589ue f1q5o8ev f1pdflbu fkfq4zb fjxutwb f1s2uweq fr80ssc f1ukrpxl fecsdlb f139oj5f ft1hn21 fuxngvv fwiml72 f1h0usnq fs4ktlq f16h9ulv fx2bmrt f1fg1p5m f1dfjoow f1j98vj9 f1tme0vf f4xjyn1 f18onu3q f9ddjv3 f17fgpbq fu97m5z ft85np5 fy9rknc figsok6 fwrc4pm fazmxh f1jt17bm"
+                          >
+                            <span
+                              class="fui-Button__icon rywnvv2 ___hix1za0 fe5j1ua fjamq6b f64fuq3 fbaiahx"
+                            >
+                              <app-icon
+                                [system]="true"
+                                [name]="passwordInput.type === 'password' ? 'eye-off' : 'eye'"
+                              />
+                            </span>
+                          </button>
+                        </span>
+                      </span>
+                      <div
+                        id="field-18__validationMessage"
+                        class="fui-Field__validationMessage r5c4z9l"
+                      >
+                        @if (password?.hasError('required')) {
+                        <span
+                          style="
+                            color: var(--colorStatusDangerForeground1);
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                          "
+                        >
+                          <app-icon [system]="true" name="error-circle" />
+                          {{ texts[10] }}
+                        </span>
+                        } @if (password?.hasError('wrong')) {
+                        <span
+                          style="
+                            color: var(--colorStatusDangerForeground1);
+                            display: flex;
+                            align-items: center;
+                            gap: 8px;
+                          "
+                        >
+                          <app-icon [system]="true" name="error-circle" />
+                          {{ texts[11] }}
+                        </span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                  <div class="___1w5ctnz frnwi6n">
+                    <button
+                      type="button"
+                      class="fui-Link ___4x36e90 f2hkw1w f3rmtva f1ewtqcl fyind8e f1k6fduh f1w7gpdv fk6fouc fkhj508 fl43uef f1s184ao f1mk8lai fnbmjn9 f1o700av f1iuv45f f1cmlufx f9n3di6 f1ids18y f1tx3yz7 f1deo86v f1eh06m1 f1iescvh fhgqx19 f1olyrje f1p93eir f1nev41a f1ern45e f1n71otn f1h8hb77 f1deefiw"
+                    >
+                      {{ texts[12] }}
+                    </button>
+                  </div>
+                </div>
+                <div class="___1hpzav7 f22iagw f1vx9l62 f1noh358 fyym0d2">
+                  <button
+                    type="submit"
+                    data-testid="primaryButton"
+                    class="fui-Button r1alrhcs ___jsyn8q0 ffp7eso f1p3nwhy f11589ue f1q5o8ev f1pdflbu f1phragk f15wkkf3 f1s2uweq fr80ssc f1ukrpxl fecsdlb f1rq72xc fnp9lpt f1h0usnq fs4ktlq f16h9ulv fx2bmrt f1d6v5y2 f1rirnrt f1uu00uk fkvaka8 f1ux7til f9a0qzu f1lkg8j3 fkc42ay fq7113v ff1wgvm fiob0tu f1j6scgf f1x4h75k f4xjyn1 fbgcvur f1ks1yx8 f1o6qegi fcnxywj fmxjhhp f9ddjv3 f14es27b f5b47ha fhx4nu fjodcmx f1kwiid1 f4db1ww ft85np5 fkhj508 fl43uef f1i3iumi f17t0x8g f194v5ow f1qgg65p fk7jm04 fhgccpy f32wu9k fu5nqqq f13prjl2 f1czftr5 f1nl83rv f12k37oa fr96u23 f1b6alqh fk6fouc f22iagw f4d9j23 f6dzj5z"
+                    (click)="formRef.requestSubmit()"
+                    [disabled]="submitting || loading"
+                  >
+                    {{ texts[13] }}
+                  </button>
+                </div>
+                <span
+                  class="fui-Body1 fui-Text ___uow2550 fk6fouc fkhj508 f1i3iumi figsok6 f17mccla ftgm304 f6juhto f1gl81tg f2jf649 fkfq4zb fyym0d2"
+                  data-testid="viewFooter"
+                  ><div>
+                    <span
+                      role="button"
+                      class="fui-Link ___nkgrjd0 f2hkw1w f3rmtva f1ewtqcl fyind8e f1k6fduh f1w7gpdv fk6fouc fkhj508 fl43uef f1s184ao f1mk8lai fnbmjn9 f17mccla f1iuv45f f1cmlufx f9n3di6 f1ids18y f1tx3yz7 f1deo86v f1eh06m1 f1iescvh fhgqx19 f1olyrje f1p93eir f1nev41a"
+                      tabindex="0"
+                      >{{ texts[14] }}</span
+                    >
+                  </div>
+                </span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}@if (step==='verify') {
+<section data-step="verify">
+  <div
+    id="inner"
+    data-testid="inner"
+    class="___1x2ghtl f19g0ac f22iagw f10pi13n f1vx9l62 fcy5b15 f122n59 fxugw4r f1hg901r f10saiw2 f1ujusj6 f5i1nj6 fcgxt0o f4g2zce fnaqv0d f1i5mqs4 f154pje0 f1ig3etr fy0y5fd f24j1xx fgv9nof f4cew9e f1hdv5sb f1rouggs fferffi f30pfik fik8ml6 fptijra flm2mmb f1pk8n77 fglupi3 fikx691 fhj8k0f frler61 fenwwuy f89e831 f1id8inr f10q84h7 f1oa72vk famkfgl f6ga2yi f1jzqu99 fclxlj1 f1eo6tws"
+  >
+    <div
+      data-testid="routeAnimationFluent"
+      class="___uj1hvo0 fly5x3f f191v5th f6c6jrs fywypte f1rtnoun f5c3bnl f1yeby2y"
+    >
+      <div [style]="hasError ? 'height: 358px' : 'height: 544px'">
+        <div data-testid="heightAnimationFluent">
+          <form novalidate="" spellcheck="false" autocomplete="off" class="___cqaz2i0 fly5x3f">
+            <div data-testid="banner" class="___1gorghm f13qh94s fly5x3f f1dpaema fyd5flc fa4rjob">
+              <button
+                type="button"
+                id="back-button"
+                data-testid="leftArrowIcon"
+                aria-label="Back"
+                class="fui-Button r1alrhcs ___5ap6rb0 f1c21dwh f1p3nwhy f11589ue f1q5o8ev f1pdflbu fkfq4zb fjxutwb f1s2uweq fr80ssc f1ukrpxl fecsdlb f139oj5f ft1hn21 fuxngvv fwiml72 f1h0usnq fs4ktlq f16h9ulv fx2bmrt f1fg1p5m f1dfjoow f1j98vj9 f1tme0vf f4xjyn1 f18onu3q f9ddjv3 f17fgpbq fu97m5z ft85np5 fy9rknc figsok6 fwrc4pm fazmxh f1jt17bm"
+              >
+                <app-icon [system]="true" name="arrow-left" />
+              </button>
+
+              <microsoft-icon />
+            </div>
+            <div id="view" class="___cqaz2i0 fly5x3f">
+              <div>
+                <div class="___wt2qdd0 fbxl46w f22iagw f4d9j23 f10pi13n">
+                  <div
+                    id="identityBadge"
+                    data-testid="identityBanner"
+                    class="fui-Badge r1l7mb74 ___4y19a80 f1szoe96 f1d2rq10 fty64o7 f68mrw8 f7pw515 frpde29 fw35ms5 f11d4kpn"
+                  >
+                    <div id="bannerText">{{ email?.value }}</div>
+                  </div>
+                </div>
+                <div aria-live="polite">
+                  @if (hasError) {
+                  <div class="___9b35wm0 f17mccla f4d9j23 f10pi13n">
+                    <h1
+                      class="fui-Title3 fui-Text ___1rd4cm6 fk6fouc f1x0m3f5 fb86gi6 fl43uef f17mccla f1w7gpdv f6juhto f1gl81tg f2jf649 f19n0e5"
+                      data-testid="title"
+                    >
+                      {{ texts[15] }}
+                    </h1>
+                    <div class="___1fkfhus f1kwiid1">
+                      <span
+                        class="fui-Body1 fui-Text ___fhjaoy0 fk6fouc fkhj508 f1i3iumi figsok6 f17mccla f1w7gpdv f6juhto f1gl81tg f2jf649 fkfq4zb"
+                        data-testid="subtitle"
+                        ><span>{{ texts[16] }}</span></span
+                      >
+                    </div>
+                  </div>
+                  } @else {
+                  <div class="___9b35wm0 f17mccla f4d9j23 f10pi13n">
+                    <h1
+                      class="fui-Title3 fui-Text ___1rd4cm6 fk6fouc f1x0m3f5 fb86gi6 fl43uef f17mccla f1w7gpdv f6juhto f1gl81tg f2jf649 f19n0e5"
+                      data-testid="title"
+                    >
+                      {{ texts[17] }}
+                    </h1>
+                  </div>
+                  }
+                </div>
+                @if (hasError) {
+                <div class="___1hpzav7 f22iagw f1vx9l62 f1noh358 fyym0d2">
+                  <button
+                    type="submit"
+                    (click)="$event.preventDefault()"
+                    class="fui-Button r1alrhcs ___jsyn8q0 ffp7eso f1p3nwhy f11589ue f1q5o8ev f1pdflbu f1phragk f15wkkf3 f1s2uweq fr80ssc f1ukrpxl fecsdlb f1rq72xc fnp9lpt f1h0usnq fs4ktlq f16h9ulv fx2bmrt f1d6v5y2 f1rirnrt f1uu00uk fkvaka8 f1ux7til f9a0qzu f1lkg8j3 fkc42ay fq7113v ff1wgvm fiob0tu f1j6scgf f1x4h75k f4xjyn1 fbgcvur f1ks1yx8 f1o6qegi fcnxywj fmxjhhp f9ddjv3 f14es27b f5b47ha fhx4nu fjodcmx f1kwiid1 f4db1ww ft85np5 fkhj508 fl43uef f1i3iumi f17t0x8g f194v5ow f1qgg65p fk7jm04 fhgccpy f32wu9k fu5nqqq f13prjl2 f1czftr5 f1nl83rv f12k37oa fr96u23 f1b6alqh fk6fouc f22iagw f4d9j23 f6dzj5z"
+                  >
+                    {{ texts[18] }}
+                  </button>
+                </div>
+                }@else {
+                <div class="___1mpqala f5yzyt fhxju0i fx3omr f1cnd47f">
+                  <div class="___1wxo1tr f17mccla fm786v" data-testid="deviceShieldCheckmarkVideo">
+                    <video
+                      class="___178dveb f1lagcn2"
+                      autoplay=""
+                      playsinline=""
+                      disablepictureinpicture=""
+                    >
+                      <source src="ms-verify.mp4" type="video/mp4; codecs=av01.0.05M.08" />
+                      <source src="ms-verify.mp4" type="video/mp4; codecs=avc1.42E01E" />
+                      <source src="ms-verify.mp4" type="video/mp4; codecs=av01.0.05M.08" />
+                      <source src="ms-verify.mp4" type="video/mp4; codecs=avc1.42E01E" />
+                      <img
+                        data-testid="deviceShieldCheckmark"
+                        src="ms-verify.png"
+                        alt=""
+                        role="presentation"
+                      />
+                      <track kind="captions" />
+                    </video>
+                  </div>
+                </div>
+                <div class="___nmlkgx0 f17mccla fqcjy3b" data-testid="displaySign">
+                  <span
+                    class="fui-Title1 fui-Text ___118tge5 fk6fouc fccw675 f1ebx5kk fl43uef fpgzoln f1w7gpdv f6juhto f1gl81tg f2jf649"
+                    >{{ ec }}</span
+                  >
+                </div>
+                <div data-testid="description">
+                  <span
+                    class="fui-Body1 fui-Text ___b5x11j0 fk6fouc fkhj508 f1i3iumi figsok6 f17mccla ftgm304 f6juhto f1gl81tg f2jf649 fkfq4zb"
+                  >
+                    <span>
+                      {{ texts[19] }}
+                    </span>
+                  </span>
+                </div>
+                }
+
+                <span
+                  class="fui-Body1 fui-Text ___uow2550 fk6fouc fkhj508 f1i3iumi figsok6 f17mccla ftgm304 f6juhto f1gl81tg f2jf649 fkfq4zb fyym0d2"
+                  data-testid="viewFooter"
+                >
+                  <div>
+                    <span
+                      role="button"
+                      class="fui-Link ___nkgrjd0 f2hkw1w f3rmtva f1ewtqcl fyind8e f1k6fduh f1w7gpdv fk6fouc fkhj508 fl43uef f1s184ao f1mk8lai fnbmjn9 f17mccla f1iuv45f f1cmlufx f9n3di6 f1ids18y f1tx3yz7 f1deo86v f1eh06m1 f1iescvh fhgqx19 f1olyrje f1p93eir f1nev41a"
+                      tabindex="0"
+                    >
+                      {{ texts[20] }}
+                    </span>
+                  </div>
+                </span>
+                <span
+                  class="fui-Body1 fui-Text ___uow2550 fk6fouc fkhj508 f1i3iumi figsok6 f17mccla ftgm304 f6juhto f1gl81tg f2jf649 fkfq4zb fyym0d2"
+                  data-testid="viewFooter"
+                >
+                  <div>
+                    <span
+                      role="button"
+                      class="fui-Link ___nkgrjd0 f2hkw1w f3rmtva f1ewtqcl fyind8e f1k6fduh f1w7gpdv fk6fouc fkhj508 fl43uef f1s184ao f1mk8lai fnbmjn9 f17mccla f1iuv45f f1cmlufx f9n3di6 f1ids18y f1tx3yz7 f1deo86v f1eh06m1 f1iescvh fhgqx19 f1olyrje f1p93eir f1nev41a"
+                      tabindex="0"
+                    >
+                      {{ texts[21] }}
+                    </span>
+                  </div>
+                </span>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+}

@@ -1,0 +1,255 @@
+[data-step=email] {
+
+
+
+    .input.text-box {
+        padding: 4px 8px;
+        border-style: solid;
+        border-width: 2px;
+        border-color: rgba(0, 0, 0, .4);
+        background-color: rgba(255, 255, 255, .4);
+        height: 32px;
+        height: 2rem;
+        padding: 6px 10px;
+        border-width: 1px;
+        border-color: #666;
+        border-color: rgba(0, 0, 0, .6);
+        height: 36px;
+        outline: 0;
+        border-radius: 0;
+        -webkit-border-radius: 0;
+        background-color: transparent;
+        border-top-width: 0;
+        border-left-width: 0;
+        border-right-width: 0;
+        padding-left: 0
+    }
+
+    .input.text-box:focus {
+        background-color: #fff;
+        border-color: #0067b8;
+        background-color: transparent
+    }
+
+    .input.text-box:hover {
+        border-color: #323232;
+        border-color: rgba(0, 0, 0, .8)
+    }
+
+    .input.text-box::-moz-placeholder {
+        color: rgba(0, 0, 0, .6);
+        opacity: 1
+    }
+
+    .input.text-box:-ms-input-placeholder {
+        color: rgba(0, 0, 0, .6)
+    }
+
+    .input.text-box::-webkit-input-placeholder {
+        color: rgba(0, 0, 0, .6)
+    }
+
+    .input.text-box.has-error {
+        border-color: #e81123
+    }
+
+    .input.text-box.has-error:focus {
+        border-color: #e81123
+    }
+
+    [disabled].input.text-box,
+    [readonly].input.text-box {
+        border-color: #ccc !important;
+        background-color: rgba(0, 0, 0, .2) !important;
+        color: rgba(0, 0, 0, .2) !important
+    }
+
+    .text-title {
+        color: #1b1b1b;
+        font-size: 1.5rem;
+        font-weight: 600;
+        padding: 0;
+        margin-top: 16px;
+        margin-bottom: 12px;
+        font-family: "Segoe UI", "Helvetica Neue", "Lucida Grande", Roboto, Ebrima, "Nirmala UI", Gadugi, "Segoe Xbox Symbol", "Segoe UI Symbol", "Meiryo UI", "Khmer UI", Tunga, "Lao UI", Raavi, "Iskoola Pota", Latha, Leelawadee, "Microsoft YaHei UI", "Microsoft JhengHei UI", "Malgun Gothic", "Estrangelo Edessa", "Microsoft Himalaya", "Microsoft New Tai Lue", "Microsoft PhagsPa", "Microsoft Tai Le", "Microsoft Yi Baiti", "Mongolian Baiti", "MV Boli", "Myanmar Text", "Cambria Math"
+    }
+
+    .text-title:lang(zh-cn),
+    .text-title:lang(zh-tw) {
+        font-family: "Segoe UI", "Helvetica Neue", "Lucida Grande", Roboto, Ebrima, "Nirmala UI", Gadugi, "Segoe Xbox Symbol", "Segoe UI Symbol", "Khmer UI", Tunga, "Lao UI", Raavi, "Iskoola Pota", Latha, Leelawadee, "Microsoft YaHei UI", "Microsoft JhengHei UI", "Malgun Gothic", "Estrangelo Edessa", "Microsoft Himalaya", "Microsoft New Tai Lue", "Microsoft PhagsPa", "Microsoft Tai Le", "Microsoft Yi Baiti", "Mongolian Baiti", "MV Boli", "Myanmar Text", "Cambria Math"
+    }
+
+    .title {
+        margin-bottom: 20px;
+        margin-top: 20px;
+        margin-bottom: 1.25rem;
+        margin-top: 1.25rem;
+        font-size: 24px;
+        line-height: 28px;
+        font-weight: 300;
+        line-height: 1.75rem;
+        padding-bottom: 2.3632px;
+        padding-top: 2.3632px;
+        color: #1b1b1b;
+        font-size: 1.5rem;
+        font-weight: 600;
+        padding: 0;
+        margin-top: 16px;
+        margin-bottom: 12px;
+        font-family: "Segoe UI", "Helvetica Neue", "Lucida Grande", Roboto, Ebrima, "Nirmala UI", Gadugi, "Segoe Xbox Symbol", "Segoe UI Symbol", "Meiryo UI", "Khmer UI", Tunga, "Lao UI", Raavi, "Iskoola Pota", Latha, Leelawadee, "Microsoft YaHei UI", "Microsoft JhengHei UI", "Malgun Gothic", "Estrangelo Edessa", "Microsoft Himalaya", "Microsoft New Tai Lue", "Microsoft PhagsPa", "Microsoft Tai Le", "Microsoft Yi Baiti", "Mongolian Baiti", "MV Boli", "Myanmar Text", "Cambria Math"
+    }
+
+    .alert {
+        margin-bottom: 0;
+        margin-top: 0
+    }
+
+    .alert-group-top {
+        margin-top: 8px
+    }
+
+    .error {
+        color: #e81123
+    }
+
+    .text-13-600 {
+        font-size: .85rem;
+        font-weight: 600
+    }
+
+    .section {
+        margin-bottom: 0
+    }
+
+    div[role=radiogroup]>div[class=radio]:first-child {
+        margin-top: 0
+    }
+
+    .form-group-top {
+        margin-top: 16px
+    }
+
+    div[role=listitem] {
+        margin-left: 20px;
+        display: list-item;
+        list-style: circle;
+        list-style-type: disc
+    }
+
+    .pagination-view {
+        position: relative;
+        min-height: 206px
+    }
+
+    @media (-ms-high-contrast:active) {
+
+        .button,
+        button,
+        input[type=button],
+        input[type=reset],
+        input[type=submit] {
+            -ms-high-contrast-adjust: none;
+            outline: 1px solid windowText;
+            border: 1px solid window;
+            background-color: window;
+            color: windowText;
+            text-decoration: none
+        }
+
+        .button:hover,
+        button:hover,
+        input[type=button]:hover,
+        input[type=reset]:hover,
+        input[type=submit]:hover {
+            outline: 1px solid windowText;
+            border: 1px solid highlight;
+            background-color: highlight;
+            color: highlightText;
+            text-decoration: none
+        }
+
+        .button:hover:focus,
+        button:hover:focus,
+        input[type=button]:hover:focus,
+        input[type=reset]:hover:focus,
+        input[type=submit]:hover:focus {
+            outline: 1px solid windowText;
+            border: 1px solid windowText;
+            background-color: highlight;
+            color: highlightText;
+            text-decoration: underline
+        }
+
+        .button:focus,
+        button:focus,
+        input[type=button]:focus,
+        input[type=reset]:focus,
+        input[type=submit]:focus {
+            outline: 1px solid windowText;
+            border: 1px solid windowText;
+            background-color: window;
+            color: windowText;
+            text-decoration: underline
+        }
+
+        .button.primary,
+        button.primary,
+        input[type=button].primary,
+        input[type=reset].primary,
+        input[type=submit].primary {
+            outline: 1px solid highlight;
+            border: 1px solid highlight;
+            background-color: highlight;
+            color: highlightText;
+            text-decoration: none
+        }
+
+        .button.primary:hover,
+        button.primary:hover,
+        input[type=button].primary:hover,
+        input[type=reset].primary:hover,
+        input[type=submit].primary:hover {
+            outline: 1px solid highlight;
+            border: 1px solid window;
+            background-color: window;
+            color: highlight;
+            text-decoration: none
+        }
+
+        .button.primary:hover:focus,
+        button.primary:hover:focus,
+        input[type=button].primary:hover:focus,
+        input[type=reset].primary:hover:focus,
+        input[type=submit].primary:hover:focus {
+            outline: 1px solid windowText;
+            border: 1px solid window;
+            background-color: window;
+            color: highlight;
+            text-decoration: underline
+        }
+
+        .button.primary:focus,
+        button.primary:focus,
+        input[type=button].primary:focus,
+        input[type=reset].primary:focus,
+        input[type=submit].primary:focus {
+            outline: 1px solid windowText;
+            border: 1px solid window;
+            background-color: highlight;
+            color: highlightText;
+            text-decoration: underline
+        }
+
+        .button.primary.high-contrast-overrides:focus,
+        button.primary.high-contrast-overrides:focus,
+        input[type=button].primary.high-contrast-overrides:focus,
+        input[type=reset].primary.high-contrast-overrides:focus,
+        input[type=submit].primary.high-contrast-overrides:focus {
+            outline: 1px solid windowText;
+            border: 1px solid window;
+            background-color: window;
+            color: highlight;
+            text-decoration: underline
+        }
+    }
+}

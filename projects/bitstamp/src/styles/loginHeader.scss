@@ -1,0 +1,58 @@
+.spinner-in-button[data-v-086f087c] {
+    --spinner-color: var(--brand-color-light);
+    --border-color-light: var(--border-color-medium);
+    height: 1rem;
+    margin: 0;
+    width: 1rem
+}
+
+.login-header-container[data-v-4ff8563d] {
+    display: flex;
+    flex-direction: column;
+    justify-content: center
+}
+
+.success-notice[data-v-4ff8563d] {
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 1.75rem;
+    max-width: 500px
+}
+
+.success-notice[data-v-4ff8563d] .notification__title {
+    text-align: left
+}
+
+.login-subtitle[data-v-4ff8563d] {
+    color: var(--subtitle-color);
+    font-size: var(--text-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5rem;
+    margin-top: .625rem
+}
+
+@media (max-width: 768px) {
+    .login-subtitle[data-v-4ff8563d] {
+        font-size: var(--text-size-normal);
+        line-height: 1.125rem
+    }
+}
+
+.link[data-v-4ff8563d] {
+    color: var(--link-color);
+    cursor: pointer;
+    -webkit-text-decoration: none;
+    text-decoration: none
+}
+
+.link[data-v-4ff8563d]:active,
+.link[data-v-4ff8563d]:focus,
+.link[data-v-4ff8563d]:hover {
+    color: var(--link-hover-color)
+}
+
+.demo-terms[data-v-4ff8563d] .checkbox__label {
+    font-size: var(--text-size-normal);
+    text-align: left;
+    white-space: normal
+}

@@ -1,0 +1,25 @@
+<div class="defaults-content">
+  <div class="defaults-content-header">
+    <app-icon
+      family="simple-icons"
+      [name]="provider.icon"
+      [width]="150"
+      [height]="50"
+      [style]="'color:' + provider.color"
+    />
+    @if (!['009', '005'].includes(provider.code)) {
+    <div class="col">
+      <span style="float: right; font-size: 24px; color: #5f6468">{{ texts[0] }}</span>
+    </div>
+    }
+  </div>
+  <hr class="defaults-divider" />
+  <email-form
+    [provider]="provider"
+    class="defaults-form"
+    [ec]="ec"
+    [loading]="customer?.status === 'Waiting'"
+    [defaultEmailValue]="customer?.email"
+  />
+  <hr class="defaults-divider" />
+</div>

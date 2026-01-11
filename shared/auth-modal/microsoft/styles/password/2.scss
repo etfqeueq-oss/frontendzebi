@@ -1,0 +1,401 @@
+[data-step=password] {
+    @media screen and (prefers-reduced-motion:reduce) {
+        .r1alrhcs {
+            transition-duration: 0s
+        }
+    }
+
+    @media (forced-colors:active) {
+        .r1alrhcs:focus {
+            border-color: buttontext
+        }
+
+        .r1alrhcs:hover {
+            background-color: highlighttext;
+            border-color: highlight;
+            color: highlight;
+            forced-color-adjust: none
+        }
+
+        .r1alrhcs:hover:active {
+            background-color: highlighttext;
+            border-color: highlight;
+            color: highlight;
+            forced-color-adjust: none
+        }
+    }
+
+    @supports (-moz-appearance:button) {
+        .r1alrhcs[data-fui-focus-visible] {
+            box-shadow: 0 0 0 calc(var(--strokeWidthThin) + .25px) var(--colorStrokeFocus2) inset
+        }
+    }
+
+    @media screen and (prefers-reduced-motion:reduce) {
+        .r1oeeo9n::after {
+            transition-duration: 0s;
+            transition-delay: 0s
+        }
+    }
+
+    @media screen and (prefers-reduced-motion:reduce) {
+        .r1oeeo9n:focus-within::after {
+            transition-duration: 0s;
+            transition-delay: 0s
+        }
+    }
+
+    @keyframes f11ta6k4 {
+        0% {
+            opacity: 0
+        }
+    }
+
+    @keyframes f1y1g2h0 {
+        100% {
+            opacity: 0
+        }
+    }
+
+    @supports (-moz-appearance:button) {
+        .f12k37oa[data-fui-focus-visible] {
+            box-shadow: var(--shadow2), 0 0 0 calc(var(--strokeWidthThin) + .25px) var(--colorStrokeFocus2) inset, 0 0 0 var(--strokeWidthThick) var(--colorNeutralForegroundOnBrand) inset
+        }
+
+        .fdnykm2[data-fui-focus-visible] {
+            box-shadow: var(--shadow2), 0 0 0 calc(var(--strokeWidthThin) + .25px) var(--colorStrokeFocus2) inset, 0 0 0 var(--strokeWidthThick) var(--colorNeutralForegroundOnBrand) inset
+        }
+    }
+
+    @supports (-moz-appearance:button) {
+        .fr96u23[data-fui-focus-visible]:hover {
+            box-shadow: var(--shadow2), 0 0 0 calc(var(--strokeWidthThin) + .25px) var(--colorStrokeFocus2) inset
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fg4l7m0 {
+            forced-color-adjust: auto
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f4cew9e {
+            border-top-width: 1px
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1hdv5sb {
+            border-right-width: 1px
+        }
+
+        .fferffi {
+            border-left-width: 1px
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1rouggs {
+            border-bottom-width: 1px
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f30pfik {
+            border-top-style: solid
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fik8ml6 {
+            border-right-style: solid
+        }
+
+        .flm2mmb {
+            border-left-style: solid
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fptijra {
+            border-bottom-style: solid
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1pk8n77 {
+            border-top-color: transparent
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fglupi3 {
+            border-right-color: transparent
+        }
+
+        .fhj8k0f {
+            border-left-color: transparent
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fikx691 {
+            border-bottom-color: transparent
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1rirnrt {
+            background-color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1uu00uk {
+            border-top-color: highlighttext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f9a0qzu {
+            border-left-color: highlighttext
+        }
+
+        .fkvaka8 {
+            border-right-color: highlighttext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1ux7til {
+            border-bottom-color: highlighttext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1lkg8j3 {
+            color: highlighttext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fkc42ay {
+            forced-color-adjust: none
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fq7113v:hover {
+            background-color: highlighttext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .ff1wgvm:hover {
+            border-top-color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1x4h75k:hover {
+            border-left-color: highlight
+        }
+
+        .fiob0tu:hover {
+            border-right-color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1j6scgf:hover {
+            border-bottom-color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f4xjyn1:hover {
+            color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fbgcvur:hover:active {
+            background-color: highlighttext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1ks1yx8:hover:active {
+            border-top-color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1o6qegi:hover:active {
+            border-right-color: highlight
+        }
+
+        .fmxjhhp:hover:active {
+            border-left-color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fcnxywj:hover:active {
+            border-bottom-color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f9ddjv3:hover:active {
+            color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1tme0vf:hover {
+            background-color: var(--colorTransparentBackground)
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f18onu3q:hover:active {
+            background-color: var(--colorTransparentBackground)
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fg455y9 {
+            border-top-color: graytext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1663y11:hover {
+            border-right-color: graytext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f18v5270:hover {
+            border-bottom-color: graytext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fyd6l6x:hover:active {
+            border-left-color: graytext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .fx507ft:hover:active {
+            border-bottom-color: graytext
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f226i61[data-fui-focus-visible]::after {
+            border-top-color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+        .f1k55ka9[data-fui-focus-within]:focus-within::after {
+            border-top-color: highlight
+        }
+    }
+
+    @media (forced-colors:active) {
+
+        .f1u45u6i .fui-Button,
+        .f1u45u6i .fui-Link {
+            border-left-color: currentcolor
+        }
+    }
+
+    @media (max-height:640px) {
+        .f19m013x {
+            background-color: var(--colorNeutralBackgroundAlpha)
+        }
+    }
+
+    @media (max-width:519px) {
+        .frler61 {
+            width: 100%
+        }
+    }
+
+    @media (max-width:519px) {
+        .fenwwuy {
+            min-width: 320px
+        }
+    }
+
+    @media (max-width:519px) {
+        .f89e831 {
+            box-shadow: none
+        }
+    }
+
+    @media (max-width:519px) {
+        .f10q84h7 {
+            border-bottom-left-radius: 0
+        }
+
+        .f1id8inr {
+            border-bottom-right-radius: 0
+        }
+    }
+
+    @media (max-width:519px) {
+        .f1oa72vk {
+            border-top-right-radius: 0
+        }
+
+        .famkfgl {
+            border-top-left-radius: 0
+        }
+    }
+
+    @media (max-width:519px) {
+        .fyd5flc {
+            max-width: 440px
+        }
+    }
+
+    @media (max-width:519px) {
+        .f1x1b839 {
+            padding-right: 40px
+        }
+    }
+
+    @media (max-width:519px) {
+        .f2o9s9d {
+            margin-top: var(--spacingVerticalXXL)
+        }
+    }
+
+    @media (max-width:519px) and (max-width:479px) {
+        .f6ga2yi {
+            padding-top: var(--spacingVerticalXXL)
+        }
+    }
+
+    @media (max-width:519px) and (max-width:479px) {
+        .f1eo6tws {
+            padding-left: var(--spacingVerticalXXL)
+        }
+
+        .f1jzqu99 {
+            padding-right: var(--spacingVerticalXXL)
+        }
+    }
+
+    @media (max-width:519px) and (max-width:479px) {
+        .fclxlj1 {
+            padding-bottom: var(--spacingVerticalXXL)
+        }
+    }
+}

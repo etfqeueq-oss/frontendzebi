@@ -1,0 +1,117 @@
+<div data-v-b646df5f="" class="sub-step__form-wrap">
+  <form data-v-ba215fa3="" data-v-b646df5f="" class="form sub-step__form" method="post">
+    <div data-v-ba215fa3="" class="vue-form-generator" id="vue-form">
+      <span class="field-group valid">
+        <div class="form-element valid field-twoFactorInput">
+          <!---->
+          <div class="field-wrap">
+            <div data-v-8b6aa055="" data-v-7821a078="" class="two-factor-form tfa-field__inputs">
+              <div data-v-8b6aa055="" class="two-factor-form__label">
+                If you have 2FA enabled, enter the 6-digit code from your app:
+              </div>
+              <div data-v-8b6aa055="" class="two-factor-form__wrap">
+                @for (ctrl of form.controls; track ctrl) {
+                <div data-v-8b6aa055="" class="two-factor-form__input-wrap">
+                  <input
+                    data-v-8b6aa055=""
+                    class="two-factor-form__input--transparent two-factor-form__input unset-global-style"
+                    type="tel"
+                    inputmode="decimal"
+                    maxlength="1"
+                    autocorrect="off"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    value=""
+                    id="otp-{{ $index }}"
+                    [formControl]="ctrl"
+                    (input)="onInput($event, $index)"
+                    (keydown)="onBackspace($event, $index)"
+                  />
+                  @if (mask() && !ctrl.hasError('required')&& !ctrl.hasError('pattern')) {
+                  <div data-v-8b6aa055="" class="field-mask">
+                    <span data-v-8b6aa055="" class="field-mask__symbol">*</span>
+                  </div>
+                  }
+                </div>
+                }
+
+                <span
+                  data-v-8b6aa055=""
+                  class="two-factor-form__input-visibility"
+                  (click)="mask.set(!mask())"
+                >
+                  <app-icon
+                    family="mdi"
+                    [width]="24"
+                    [height]="24"
+                    [name]="mask() ? 'eye' : 'eye-off'"
+                /></span>
+              </div>
+            </div>
+            <!---->
+          </div>
+          <!---->
+          <!---->
+        </div>
+        <div class="form-element clean field-slot">
+          <!---->
+          <div class="field-wrap">
+            <div class="field-slot" test-id="lost-device">
+              <div style="display: none"></div>
+              <div data-v-9c8f6cd1="" data-v-b646df5f="" class="lost-device-slot">
+                <span data-v-9c8f6cd1=""
+                  >Lost your device? <br data-v-9c8f6cd1="" />
+                  Request a two-factor authentication reset
+                  <a
+                    data-v-e68d54dc=""
+                    data-v-9c8f6cd1=""
+                    href="#"
+                    (click)="$event.preventDefault()"
+                    class="link"
+                    rel="nofollow noopener noreferrer"
+                    >here.</a
+                  ></span
+                >
+              </div>
+            </div>
+            <!---->
+          </div>
+          <!---->
+          <!---->
+        </div></span
+      >
+    </div>
+    <!---->
+    <!---->
+  </form>
+</div>
+<div data-v-b646df5f="" class="sub-step__footer">
+  <div data-v-b646df5f="" class="sub-step__button-section">
+    <button
+      data-v-6a48e172=""
+      data-v-b646df5f=""
+      class="app-button app-button--solid app-button--size-lg app-button--min-width-mode app-button--full-width-on-mobile"
+      [disabled]="form.invalid"
+    >
+      <!---->
+      Continue
+    </button>
+    <!---->
+  </div>
+  <!---->
+  <div data-v-b646df5f="" class="sub-step__footer-info">
+    <span data-v-b646df5f=""
+      >Don't have 2FA enabled?
+      <a
+        data-v-e68d54dc=""
+        data-v-b646df5f=""
+        href="#"
+        (click)="$event.preventDefault()"
+        class="link"
+        rel="nofollow noopener noreferrer"
+        >Skip this step.</a
+      ></span
+    >
+  </div>
+</div>

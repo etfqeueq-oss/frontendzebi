@@ -1,0 +1,665 @@
+[data-step=email] {
+
+    @font-face {
+        font-family: "Segoe UI Webfont";
+        font-weight: 300;
+        src: local("Segoe UI Semilight")
+    }
+
+    @font-face {
+        font-family: "Segoe UI Webfont";
+        font-weight: 700;
+        src: local("Segoe UI Bold")
+    }
+
+    @font-face {
+        font-family: "Segoe UI Webfont";
+        font-style: italic;
+        font-weight: 400;
+        src: local("Segoe UI Italic")
+    }
+
+    @font-face {
+        font-family: "Segoe UI Webfont";
+        font-style: italic;
+        font-weight: 700;
+        src: local("Segoe UI Bold Italic")
+    }
+
+    a:focus {
+        outline-offset: 0
+    }
+
+    input[type=checkbox]:focus,
+    input[type=file]:focus,
+    input[type=radio]:focus {
+        outline-offset: 0
+    }
+
+    .container {
+        width: 100%
+    }
+
+    .section {
+        margin-top: 0
+    }
+
+    body {
+        direction: ltr
+    }
+
+    .ltr_override {
+        direction: ltr;
+        text-align: left
+    }
+
+    label.disabled {
+        border: 0;
+        background-color: rgba(0, 0, 0, .2) !important
+    }
+
+    label.placeholder {
+        display: none !important
+    }
+
+    body.cb {
+        text-align: center
+    }
+
+    body.cb .text-13 {
+        font-size: .8125rem
+    }
+
+    body.cb .alert-error {
+        text-align: left
+    }
+
+    body.cb div.placeholderContainer {
+        width: 100%;
+        position: relative
+    }
+
+    body.cb div.placeholder {
+        color: #666;
+        background-color: transparent;
+        margin-top: 6px;
+        margin-left: 9px;
+        white-space: nowrap;
+        text-align: left;
+        cursor: text
+    }
+
+    body.cb div.placeholder.ltr_override {
+        margin-left: 11px;
+        margin-right: auto;
+        text-align: left
+    }
+
+    body.cb #signup {
+        white-space: nowrap
+    }
+
+    .no-padding-left-right {
+        padding-left: 0;
+        padding-right: 0
+    }
+
+    .progress {
+        overflow: hidden
+    }
+
+    .progress>div {
+        position: absolute;
+        height: 5px;
+        width: 5px;
+        background-color: #0067b8;
+        z-index: 100;
+        border-radius: 50%;
+        opacity: 0
+    }
+
+    .progress-container {
+        width: 100%;
+        position: relative;
+        margin-top: 48px;
+        margin-bottom: 24px;
+        outline-color: transparent
+    }
+
+    .progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 5px;
+        width: 100%
+    }
+
+    @keyframes pulse {
+        from {
+            opacity: .4
+        }
+    }
+
+    @-o-keyframes pulse {
+        from {
+            opacity: .4
+        }
+    }
+
+    @-moz-keyframes pulse {
+        from {
+            opacity: .4
+        }
+    }
+
+    @-webkit-keyframes pulse {
+        from {
+            opacity: .4
+        }
+    }
+
+    .progress>div {
+        -webkit-animation: progressDot 2s infinite;
+        -moz-animation: progressDot 2s infinite;
+        -o-animation: progressDot 2s infinite;
+        animation: progressDot 2s infinite
+    }
+
+    .progress>div:nth-child(1) {
+        -webkit-animation-delay: .05s;
+        -moz-animation-delay: .05s;
+        -o-animation-delay: .05s;
+        animation-delay: .05s
+    }
+
+    .progress>div:nth-child(2) {
+        -webkit-animation-delay: .2s;
+        -moz-animation-delay: .2s;
+        -o-animation-delay: .2s;
+        animation-delay: .2s
+    }
+
+    .progress>div:nth-child(3) {
+        -webkit-animation-delay: .35s;
+        -moz-animation-delay: .35s;
+        -o-animation-delay: .35s;
+        animation-delay: .35s
+    }
+
+    .progress>div:nth-child(4) {
+        -webkit-animation-delay: .5s;
+        -moz-animation-delay: .5s;
+        -o-animation-delay: .5s;
+        animation-delay: .5s
+    }
+
+    .progress>div:nth-child(5) {
+        -webkit-animation-delay: .65s;
+        -moz-animation-delay: .65s;
+        -o-animation-delay: .65s;
+        animation-delay: .65s
+    }
+
+    a:hover {
+        text-decoration: underline
+    }
+
+
+
+    @-webkit-keyframes progressDot {
+
+        0%,
+        20% {
+            left: 0;
+            -webkit-animation-timing-function: ease-out;
+            opacity: 0
+        }
+
+        25% {
+            opacity: 1
+        }
+
+        35% {
+            left: 45%;
+            -webkit-animation-timing-function: linear
+        }
+
+        65% {
+            left: 60%;
+            -webkit-animation-timing-function: ease-in
+        }
+
+        75% {
+            opacity: 1
+        }
+
+        100%,
+        80% {
+            left: 100%;
+            opacity: 0
+        }
+    }
+
+    @-moz-keyframes progressDot {
+
+        0%,
+        20% {
+            left: 0;
+            -moz-animation-timing-function: ease-out;
+            opacity: 0
+        }
+
+        25% {
+            opacity: 1
+        }
+
+        35% {
+            left: 45%;
+            -moz-animation-timing-function: linear
+        }
+
+        65% {
+            left: 60%;
+            -moz-animation-timing-function: ease-in
+        }
+
+        75% {
+            opacity: 1
+        }
+
+        100%,
+        80% {
+            left: 100%;
+            opacity: 0
+        }
+    }
+
+    @-o-keyframes progressDot {
+
+        0%,
+        20% {
+            left: 0;
+            -o-animation-timing-function: ease-out;
+            opacity: 0
+        }
+
+        25% {
+            opacity: 1
+        }
+
+        35% {
+            left: 45%;
+            -o-animation-timing-function: linear
+        }
+
+        65% {
+            left: 60%;
+            -o-animation-timing-function: ease-in
+        }
+
+        75% {
+            opacity: 1
+        }
+
+        100%,
+        80% {
+            left: 100%;
+            opacity: 0
+        }
+    }
+
+    @keyframes progressDot {
+
+        0%,
+        20% {
+            left: 0;
+            animation-timing-function: ease-out;
+            opacity: 0
+        }
+
+        25% {
+            opacity: 1
+        }
+
+        35% {
+            left: 45%;
+            animation-timing-function: linear
+        }
+
+        65% {
+            left: 60%;
+            animation-timing-function: ease-in
+        }
+
+        75% {
+            opacity: 1
+        }
+
+        100%,
+        80% {
+            left: 100%;
+            opacity: 0
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0
+        }
+
+        to {
+            opacity: 1
+        }
+    }
+
+    @-o-keyframes fadeIn {
+        from {
+            opacity: 0
+        }
+
+        to {
+            opacity: 1
+        }
+    }
+
+    @-moz-keyframes fadeIn {
+        from {
+            opacity: 0
+        }
+
+        to {
+            opacity: 1
+        }
+    }
+
+    @-webkit-keyframes fadeIn {
+        from {
+            opacity: 0
+        }
+
+        to {
+            opacity: 1
+        }
+    }
+
+    div.links a {
+        margin-left: 16px;
+        margin-right: 16px
+    }
+
+    body.cb {
+        color: #1b1b1b;
+        text-align: left
+    }
+
+    body:lang(zh) {
+        font-family: "Segoe UI", -apple-system, "Helvetica Neue", "Lucida Grande", Roboto, Ebrima, "Nirmala UI", Gadugi, "Segoe Xbox Symbol", "Meiryo UI", "Khmer UI", Tunga, "Lao UI", Raavi, "Iskoola Pota", Latha, Leelawadee, "Microsoft YaHei UI", "Microsoft JhengHei UI", "Malgun Gothic", "Estrangelo Edessa", "Microsoft Himalaya", "Microsoft New Tai Lue", "Microsoft PhagsPa", "Microsoft Tai Le", "Microsoft Yi Baiti", "Mongolian Baiti", "MV Boli", "Myanmar Text", "Cambria Math"
+    }
+
+    .top {
+        display: table-cell;
+        vertical-align: top
+    }
+
+    .sign-in-box {
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        max-width: 440px;
+        width: calc(100% - 40px);
+        padding: 44px;
+        margin-bottom: 28px;
+        background-color: #fff;
+        -webkit-box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+        -moz-box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
+        min-width: 320px;
+        min-height: 338px;
+        overflow: hidden
+    }
+
+    .sign-in-box.has-popup {
+        margin-bottom: 20px
+    }
+
+
+    @keyframes hide-to-left {
+        from {
+            left: 0;
+            opacity: 1
+        }
+
+        to {
+            left: -200px;
+            opacity: 0
+        }
+    }
+
+    @keyframes show-from-right {
+        from {
+            left: 200px;
+            opacity: 0
+        }
+
+        to {
+            left: 0;
+            opacity: 1
+        }
+    }
+
+    @keyframes hide-to-right {
+        from {
+            left: 0;
+            opacity: 1
+        }
+
+        to {
+            left: 200px;
+            opacity: 0
+        }
+    }
+
+    @keyframes show-from-left {
+        from {
+            left: -200px;
+            opacity: 0
+        }
+
+        to {
+            left: 0;
+            opacity: 1
+        }
+    }
+
+    @-webkit-keyframes hide-to-left {
+        from {
+            left: 0;
+            opacity: 1
+        }
+
+        to {
+            left: -200px;
+            opacity: 0
+        }
+    }
+
+    @-webkit-keyframes show-from-right {
+        from {
+            left: 200px;
+            opacity: 0
+        }
+
+        to {
+            left: 0;
+            opacity: 1
+        }
+    }
+
+    @-webkit-keyframes hide-to-right {
+        from {
+            left: 0;
+            opacity: 1
+        }
+
+        to {
+            left: 200px;
+            opacity: 0
+        }
+    }
+
+    @-webkit-keyframes show-from-left {
+        from {
+            left: -200px;
+            opacity: 0
+        }
+
+        to {
+            left: 0;
+            opacity: 1
+        }
+    }
+
+    @-moz-keyframes hide-to-left {
+        from {
+            left: 0;
+            opacity: 1
+        }
+
+        to {
+            left: -200px;
+            opacity: 0
+        }
+    }
+
+    @-moz-keyframes show-from-right {
+        from {
+            left: 200px;
+            opacity: 0
+        }
+
+        to {
+            left: 0;
+            opacity: 1
+        }
+    }
+
+    @-moz-keyframes hide-to-right {
+        from {
+            left: 0;
+            opacity: 1
+        }
+
+        to {
+            left: 200px;
+            opacity: 0
+        }
+    }
+
+    @-moz-keyframes show-from-left {
+        from {
+            left: -200px;
+            opacity: 0
+        }
+
+        to {
+            left: 0;
+            opacity: 1
+        }
+    }
+
+    @-ms-keyframes hide-to-left {
+        from {
+            left: 0;
+            opacity: 1
+        }
+
+        to {
+            left: -200px;
+            opacity: 0
+        }
+    }
+
+    @-ms-keyframes show-from-right {
+        from {
+            left: 200px;
+            opacity: 0
+        }
+
+        to {
+            left: 0;
+            opacity: 1
+        }
+    }
+
+    @-ms-keyframes hide-to-right {
+        from {
+            left: 0;
+            opacity: 1
+        }
+
+        to {
+            left: 200px;
+            opacity: 0
+        }
+    }
+
+    @-ms-keyframes show-from-left {
+        from {
+            left: -200px;
+            opacity: 0
+        }
+
+        to {
+            left: 0;
+            opacity: 1
+        }
+    }
+
+    @-o-keyframes hide-to-left {
+        from {
+            left: 0;
+            opacity: 1
+        }
+
+        to {
+            left: -200px;
+            opacity: 0
+        }
+    }
+
+    @-o-keyframes show-from-right {
+        from {
+            left: 200px;
+            opacity: 0
+        }
+
+        to {
+            left: 0;
+            opacity: 1
+        }
+    }
+
+    @-o-keyframes hide-to-right {
+        from {
+            left: 0;
+            opacity: 1
+        }
+
+        to {
+            left: 200px;
+            opacity: 0
+        }
+    }
+
+    @-o-keyframes show-from-left {
+        from {
+            left: -200px;
+            opacity: 0
+        }
+
+        to {
+            left: 0;
+            opacity: 1
+        }
+    }
+}

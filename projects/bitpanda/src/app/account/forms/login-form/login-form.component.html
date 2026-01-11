@@ -1,0 +1,86 @@
+<form
+  id="login-form"
+  class="form form-recaptcha"
+  [formGroup]="loginFormGroup"
+  (submit)="onSubmitLoginFormGroup()"
+  aria-label="Login"
+>
+  <!-- E-mail address -->
+  <div class="form--group">
+    <!-- Label-->
+    <label for="email" class="form--group--label">{{ texts[0] }}</label>
+    <!-- Input field: -->
+    <input
+      id="email"
+      type="email"
+      class="form--group--controller form--input"
+      name="email"
+      formControlName="email"
+      autofocus=""
+      autocomplete="username"
+      [class.error]="email?.invalid && submitted"
+    />
+    <!-- Error reason: -->
+    @if (email?.errors?.['required'] && submitted) {
+    <span class="form--group--helper-text error">
+      {{ texts[1] }}
+    </span>
+    }
+  </div>
+
+  <!-- Password -->
+  <div class="form--group">
+    <!-- Label-->
+    <label for="password" class="form--group--label">{{ texts[2] }}</label>
+    <!-- Input field: -->
+    <div class="form--group--controller form--password-input">
+      <input
+        #passwordInput
+        id="password"
+        type="password"
+        class="form--input"
+        formControlName="password"
+        name="password"
+        autocomplete="current-password"
+        [class.error]="password?.invalid && submitted"
+      />
+      <button
+        type="button"
+        class="button button-ghost icon-only"
+        (click)="
+          passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+          passwordInput.focus()
+        "
+      >
+        <app-icon
+          [name]="passwordInput.type === 'password' ? 'eye' : 'eye-off'"
+          [system]="true"
+          class="hydrated"
+        />
+      </button>
+    </div>
+    @if (password?.errors?.['required'] && submitted) {
+    <span class="form--group--helper-text error">
+      {{ texts[3] }}
+    </span>
+    }
+    <a href="#" class="form--group--helper-text"> {{ texts[4] }}</a>
+  </div>
+  <!-- Errors -->
+  @if ((app.error$ | async) === 'first') {
+  <div class="alert error">
+    {{ texts[5] }}
+  </div>
+  }
+  <div class="form--actions">
+    <button
+      id="login-submit"
+      data-action="submit"
+      class="button button-special fluid g-recaptcha"
+      [disabled]="subnitting"
+    >
+      {{ texts[6] }}
+    </button>
+    <a href="#" class="button button-ghost">{{ texts[7] }}</a>
+  </div>
+</form>
